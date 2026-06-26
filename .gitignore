@@ -1,0 +1,12 @@
+.next
+.next-stale-cache*
+node_modules
+.bin
+.pnpm-store
+out
+*.log
+.DS_Store
+preview-desktop.png
+preview-mobile.png
+qa-*.png
+tsconfig.tsbuildinfo

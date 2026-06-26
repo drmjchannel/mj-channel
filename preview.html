@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MJ Channel | Preview</title>
+    <style>
+      :root {
+        --ink: #18201f;
+        --moss: #53685f;
+        --sage: #9bb7a6;
+        --clay: #c97f5b;
+        --mist: #edf4f0;
+        --paper: #fbfaf7;
+        --line: rgba(24, 32, 31, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--line);
+        background: rgba(251, 250, 247, 0.92);
+        backdrop-filter: blur(14px);
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .nav-inner {
+        display: flex;
+        min-height: 64px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 750;
+      }
+
+      .mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 999px;
+        background: var(--ink);
+        color: white;
+        font-size: 14px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 4px;
+      }
+
+      .nav-links a,
+      .pill {
+        min-height: 40px;
+        border-radius: 999px;
+        padding: 11px 14px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .nav-links a {
+        color: rgba(24, 32, 31, 0.68);
+      }
+
+      .nav-links a:hover {
+        background: var(--mist);
+        color: var(--ink);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ink);
+        color: white;
+      }
+
+      .hero {
+        position: relative;
+        min-height: calc(100vh - 64px);
+        overflow: hidden;
+      }
+
+      .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: linear-gradient(90deg, var(--paper) 0%, rgba(251, 250, 247, 0.9) 43%, rgba(251, 250, 247, 0.2) 100%);
+      }
+
+      .hero::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: 90px;
+        content: "";
+        background: linear-gradient(0deg, var(--paper), transparent);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        min-height: calc(100vh - 64px);
+        align-content: center;
+        padding: 64px 0 92px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        padding: 9px 13px;
+        color: var(--moss);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 22px;
+        font-size: clamp(52px, 9vw, 104px);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .tagline {
+        margin-top: 22px;
+        color: var(--moss);
+        font-size: clamp(20px, 3vw, 32px);
+        font-weight: 750;
+      }
+
+      .lead {
+        max-width: 690px;
+        margin-top: 24px;
+        color: rgba(24, 32, 31, 0.75);
+        font-size: 19px;
+        line-height: 1.75;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 14px 19px;
+        font-size: 14px;
+        font-weight: 850;
+      }
+
+      .button.primary {
+        background: var(--clay);
+        color: white;
+        box-shadow: 0 18px 50px rgba(201, 127, 91, 0.24);
+      }
+
+      .button.secondary {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .band {
+        border-block: 1px solid var(--line);
+        background: rgba(237, 244, 240, 0.86);
+      }
+
+      .dark {
+        background: var(--ink);
+        color: white;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .label {
+        color: var(--clay);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .dark .label {
+        color: var(--sage);
+      }
+
+      h2 {
+        max-width: 760px;
+        margin-top: 12px;
+        font-size: clamp(32px, 5vw, 56px);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .five {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        padding: 22px;
+        box-shadow: 0 10px 30px rgba(24, 32, 31, 0.04);
+      }
+
+      .card h3 {
+        margin-top: 14px;
+        font-size: 18px;
+      }
+
+      .card p,
+      .copy {
+        margin-top: 10px;
+        color: rgba(24, 32, 31, 0.66);
+        line-height: 1.65;
+      }
+
+      .dark .card {
+        border-color: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+
+      .dark .card p {
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .condition {
+        display: flex;
+        min-height: 98px;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        padding: 18px;
+        font-weight: 800;
+      }
+
+      .metrics {
+        font-size: 34px;
+        font-weight: 850;
+      }
+
+      .table {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 0.7fr 1fr;
+        gap: 18px;
+        padding: 17px 20px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+
+      .row:last-child {
+        border-bottom: 0;
+      }
+
+      .row.head {
+        background: var(--mist);
+        color: var(--moss);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .muted {
+        color: rgba(24, 32, 31, 0.55);
+      }
+
+      .clay {
+        color: var(--clay);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        color: rgba(24, 32, 31, 0.58);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+
+        .three,
+        .four,
+        .five,
+        .two {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .row,
+        .row.head {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .three,
+        .four,
+        .five,
+        .two {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .hero {
+          min-height: 720px;
+        }
+
+        .hero-content {
+          min-height: 720px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#home">
+          <span class="mark">MJ</span>
+          <span>MJ Channel<br /><span class="muted">施敏婕醫師</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#conditions">Conditions</a>
+          <a href="#articles">Articles</a>
+          <a href="#content-engine">Engine</a>
+          <a href="#review">Review Queue</a>
+          <a href="#analytics">Analytics</a>
+        </div>
+        <a class="pill" href="#review">Review</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <img src="public/images/mj-hero.png" alt="Modern physician education workspace" />
+        <div class="wrap hero-content">
+          <span class="eyebrow">Medical content requires physician approval before publication</span>
+          <h1>MJ Channel</h1>
+          <p class="tagline">Skin • Immunity • Integrative Medicine</p>
+          <p class="lead">
+            A physician-centered platform for patient education, evidence-based integrative dermatology,
+            content operations, newsletter publishing, and audience analytics.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#conditions">Explore Conditions</a>
+            <a class="button secondary" href="#content-engine">View Content System</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap grid three">
+          <article class="card"><h3>Professional</h3><p>Dual-licensed MD + TCM physician brand architecture.</p></article>
+          <article class="card"><h3>Evidence-based</h3><p>References, review states, and approval gates built into workflow.</p></article>
+          <article class="card"><h3>Patient-centered</h3><p>Plain-language education across skin, allergy, immunity, and lifestyle.</p></article>
+        </div>
+      </section>
+
+      <section class="band" id="conditions">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="label">Conditions Library</p>
+              <h2>Structured medical education pages</h2>
+            </div>
+            <p class="copy">Overview, symptoms, diagnosis, Western medicine, TCM perspective, integrative approach, FAQs, and references.</p>
+          </div>
+          <div class="grid five">
+            <a class="condition" href="#">Atopic dermatitis <span>›</span></a>
+            <a class="condition" href="#">Eczema <span>›</span></a>
+            <a class="condition" href="#">Psoriasis <span>›</span></a>
+            <a class="condition" href="#">Vitiligo <span>›</span></a>
+            <a class="condition" href="#">Acne <span>›</span></a>
+            <a class="condition" href="#">Urticaria <span>›</span></a>
+            <a class="condition" href="#">Hair loss <span>›</span></a>
+            <a class="condition" href="#">Allergic rhinitis <span>›</span></a>
+            <a class="condition" href="#">Asthma <span>›</span></a>
+            <a class="condition" href="#">Sensitive skin <span>›</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="articles">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="label">Content Pillars</p>
+              <h2>Built around recurring clinical questions</h2>
+            </div>
+            <p class="copy">The editorial system keeps MJ Channel focused on education, clinical evidence, and practical patient understanding.</p>
+          </div>
+          <div class="grid three">
+            <article class="card"><h3>Skin Diseases</h3><p>Atopic dermatitis, psoriasis, acne, vitiligo, urticaria, and hair loss education.</p></article>
+            <article class="card"><h3>Allergy and Immunity</h3><p>Immune regulation, chronic inflammation, allergies, and autoimmune patterns.</p></article>
+            <article class="card"><h3>Integrative Medicine</h3><p>Evidence-based TCM, East-West care, and clinical evidence translation.</p></article>
+            <article class="card"><h3>Lifestyle Medicine</h3><p>Sleep, exercise, nutrition, stress, prevention, and healthy routines.</p></article>
+            <article class="card"><h3>Healthy Aging</h3><p>Skin aging, inflammaging, longevity, and preventive health topics.</p></article>
+            <article class="card"><h3>Doctor's Notes</h3><p>Patient questions, clinical observations, and new medical evidence.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="dark" id="content-engine">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="label">AI Content Engine</p>
+              <h2>Monday drafts, never automatic medical publishing</h2>
+            </div>
+            <p class="copy" style="color: rgba(255,255,255,.7)">Automation prepares social posts, articles, scripts, and newsletter material while preserving physician approval.</p>
+          </div>
+          <div class="grid three">
+            <article class="card"><p class="metrics">3</p><h3>Instagram</h3><p>carousel drafts</p></article>
+            <article class="card"><p class="metrics">3</p><h3>Threads</h3><p>short posts</p></article>
+            <article class="card"><p class="metrics">1</p><h3>Blog</h3><p>SEO article</p></article>
+            <article class="card"><p class="metrics">1</p><h3>YouTube Shorts</h3><p>30-60 second script</p></article>
+            <article class="card"><p class="metrics">1</p><h3>Newsletter</h3><p>weekly issue</p></article>
+            <article class="card"><p class="metrics">1</p><h3>Report</h3><p>monthly PDF</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="review">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="label">Review Queue</p>
+              <h2>Approval-first medical operations</h2>
+            </div>
+            <a class="button primary" href="#">Send weekly digest</a>
+          </div>
+          <div class="table">
+            <div class="row head"><span>Asset</span><span>Topic</span><span>Risk</span><span>Status</span></div>
+            <div class="row"><strong>Instagram carousel<br /><span class="muted">Mon 09:00</span></strong><span>Sensitive skin barrier repair</span><strong class="clay">Moderate</strong><span>Awaiting physician review</span></div>
+            <div class="row"><strong>Blog article<br /><span class="muted">Tue 14:30</span></strong><span>Psoriasis and systemic inflammation</span><strong class="clay">High</strong><span>Citation verification</span></div>
+            <div class="row"><strong>YouTube Shorts script<br /><span class="muted">Wed 10:00</span></strong><span>Do allergies go away?</span><strong class="clay">Low</strong><span>Ready for approval</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="analytics">
+        <div class="wrap">
+          <p class="label">Analytics Dashboard</p>
+          <h2>Monthly growth signals</h2>
+          <div class="grid four" style="margin-top: 32px">
+            <article class="card"><p>Website visitors</p><p class="metrics">24.8k</p><strong class="clay">+18%</strong></article>
+            <article class="card"><p>Newsletter growth</p><p class="metrics">3,420</p><strong class="clay">+12%</strong></article>
+            <article class="card"><p>Instagram growth</p><p class="metrics">41.2k</p><strong class="clay">+9%</strong></article>
+            <article class="card"><p>YouTube views</p><p class="metrics">186k</p><strong class="clay">+27%</strong></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">MJ Channel | Dr. Min-Chieh Shih | Educational content only. Physician review required before publication.</div>
+    </footer>
+  </body>
+</html>
