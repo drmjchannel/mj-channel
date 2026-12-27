@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     siteName: "MJ Channel",
     locale: "zh_TW",
     type: "website",
-    images: [{ url: "/images/dr-shih-hero.jpg", width: 2400, height: 1193, alt: "施敏婕醫師" }]
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "施敏婕醫師" }]
   }
 };
 

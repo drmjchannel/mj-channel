@@ -7,19 +7,10 @@ import { SiteLayout } from "@/app/components/site-shell";
 export default function Home() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden bg-[#cbd3dc]">
-        <Image
-          src="/images/dr-shih-hero.jpg"
-          alt="施敏婕醫師身穿白袍，面帶微笑"
-          width={2400}
-          height={1193}
-          priority
-          sizes="(min-width: 768px) 100vw, 180vw"
-          className="absolute inset-0 hidden h-full w-full object-cover object-bottom md:block"
-        />
-        <div className="relative mx-auto max-w-7xl px-5 pb-8 pt-10 md:flex md:min-h-[max(620px,44vw)] md:items-center md:py-16">
-          <div className="md:max-w-[52%]">
-            <h1 className="font-serif text-[2.6rem] font-black leading-[1.3] text-pine md:text-6xl md:leading-[1.3]">
+      <section className="bg-mist/70">
+        <div className="mx-auto max-w-7xl gap-10 md:grid md:grid-cols-[1.35fr_1fr] md:items-end">
+          <div className="px-5 pb-8 pt-10 md:self-center md:py-16">
+            <h1 className="font-serif text-[2.6rem] font-black leading-[1.3] text-pine lg:text-6xl lg:leading-[1.3]">
               皮膚反覆癢，
               <br />
               口乾眼乾，
@@ -39,16 +30,16 @@ export default function Home() {
               </Link>
             </div>
           </div>
+          <Image
+            src="/images/dr-shih-portrait.jpg"
+            alt="施敏婕醫師身穿白袍的上半身形象照"
+            width={1004}
+            height={1574}
+            priority
+            sizes="(min-width: 768px) 460px, 80vw"
+            className="mx-auto block w-4/5 md:w-full md:max-w-[440px]"
+          />
         </div>
-        <Image
-          src="/images/dr-shih-portrait.jpg"
-          alt="施敏婕醫師身穿白袍，面帶微笑"
-          width={1100}
-          height={1250}
-          priority
-          sizes="100vw"
-          className="block w-full md:hidden"
-        />
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">

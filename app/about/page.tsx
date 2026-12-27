@@ -12,15 +12,15 @@ export default function AboutPage() {
   return (
     <SiteLayout>
       <section className="border-b border-ink/10 bg-mist/70 px-5 py-12 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[0.55fr_1fr] md:items-center">
           <Image
             src="/images/dr-shih-portrait.jpg"
             alt="施敏婕醫師身穿白袍的形象照"
-            width={1100}
-            height={1250}
+            width={1004}
+            height={1574}
             priority
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="w-full rounded-lg"
+            sizes="(min-width: 768px) 420px, 80vw"
+            className="mx-auto w-4/5 rounded-lg md:w-full md:max-w-[420px]"
           />
           <div>
             <h1 className="font-serif text-4xl font-bold md:text-5xl">施敏婕醫師</h1>
