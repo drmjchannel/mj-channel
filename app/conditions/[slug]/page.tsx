@@ -97,7 +97,8 @@ export default function ConditionDetailPage({ params }: Params) {
 
         <section id="references" className="scroll-mt-28 mt-12 text-base leading-7 text-ink/80">
           <h2 className="text-lg font-bold text-ink">參考來源</h2>
-          <p className="mt-2">證據類型：{content.evidenceLevel}</p>
+          <p className="mt-2">參考依據：{content.evidenceLevel}</p>
+          <p className="mt-2">中醫內容依據辨證論治、臨床經驗與現代研究整理。各主題的研究多寡不同，每個人的反應也不同，請由醫師評估。</p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             {(content.references as Reference[]).map((reference) => (
               <li key={reference.label}>
