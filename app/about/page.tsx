@@ -1,54 +1,69 @@
-import { doctorProfile } from "@/lib/content";
-import { PageIntro, SiteLayout } from "@/app/components/site-shell";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { doctorProfile, links } from "@/lib/content";
+import { SiteLayout } from "@/app/components/site-shell";
+
+export const metadata: Metadata = {
+  title: "關於施敏婕醫師",
+  description: "施敏婕醫師服務於中國醫藥大學附設醫院中西醫結合科，關注皮膚、免疫與兒童成長。"
+};
 
 export default function AboutPage() {
   return (
     <SiteLayout>
-      <PageIntro
-        label="關於施敏婕醫師"
-        title="由醫師主導的皮膚、免疫與整合醫學衛教"
-        body={doctorProfile.bio}
-      />
-
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-16 lg:grid-cols-[0.85fr_1.15fr]">
-        <div>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-clay">醫師簡介</p>
-          <h2 className="mt-3 text-3xl font-semibold md:text-5xl">{doctorProfile.name}</h2>
-          <p className="mt-4 text-xl font-semibold text-moss">{doctorProfile.chineseName}</p>
-          <p className="mt-5 text-base leading-7 text-ink/70">{doctorProfile.title}</p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {doctorProfile.profileBlocks.map((block) => (
-            <article className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm" key={block.title}>
-              <h3 className="text-lg font-semibold">{block.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-ink/66">{block.body}</p>
-            </article>
-          ))}
+      <section className="border-b border-ink/10 bg-mist/70 px-5 py-12 md:py-16">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+          <Image
+            src="/images/dr-shih-portrait.jpg"
+            alt="施敏婕醫師身穿白袍的形象照"
+            width={1100}
+            height={1250}
+            priority
+            sizes="(min-width: 768px) 40vw, 100vw"
+            className="w-full rounded-lg"
+          />
+          <div>
+            <h1 className="font-serif text-4xl font-bold md:text-5xl">施敏婕醫師</h1>
+            <p className="mt-2 text-lg text-moss">Min-Chieh (Michelle) Shih, Dr. MJ</p>
+            <p className="mt-6 text-lg leading-8 text-ink/85">{doctorProfile.bio}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={links.appointment} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-bold text-white hover:bg-ink">門診掛號</a>
+              <a href={links.hospitalProfile} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-ink/25 bg-white px-5 font-bold">中國醫藥大學附設醫院介紹</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="border-y border-ink/10 bg-mist/70 py-16">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-2">
-          <div className="rounded-lg border border-ink/10 bg-white p-6 shadow-sm">
-            <h2 className="text-2xl font-semibold">專業背景</h2>
-            <div className="mt-5 space-y-3">
-              {doctorProfile.credentials.map((item) => (
-                <p className="rounded-lg bg-mist px-4 py-3 text-sm font-medium text-ink/72" key={item}>
-                  {item}
-                </p>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-lg border border-ink/10 bg-white p-6 shadow-sm">
-            <h2 className="text-2xl font-semibold">研究與衛教關注主題</h2>
-            <div className="mt-5 space-y-3">
-              {doctorProfile.interests.map((item) => (
-                <p className="rounded-lg bg-mist px-4 py-3 text-sm font-medium text-ink/72" key={item}>
-                  {item}
-                </p>
-              ))}
-            </div>
-          </div>
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-2 md:py-20">
+        <div>
+          <h2 className="font-serif text-3xl font-bold">學經歷</h2>
+          <ul className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+            {doctorProfile.credentials.map((item) => (
+              <li className="py-4 text-lg leading-8" key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-serif text-3xl font-bold">衛教主題</h2>
+          <ul className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+            {doctorProfile.interests.map((item) => (
+              <li className="py-4 text-lg leading-8" key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-ink/10 bg-mist/70 px-5 py-14">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="font-serif text-3xl font-bold">怎麼看待中西醫整合</h2>
+          <dl className="mt-6 grid gap-8 md:grid-cols-3">
+            {doctorProfile.profileBlocks.map((block) => (
+              <div key={block.title}>
+                <dt className="text-xl font-bold">{block.title}</dt>
+                <dd className="mt-2 text-base leading-7 text-ink/80">{block.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </SiteLayout>

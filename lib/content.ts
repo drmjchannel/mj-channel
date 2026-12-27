@@ -1,74 +1,66 @@
 import {
   Activity,
-  BarChart3,
-  BookOpen,
   CalendarCheck,
-  ClipboardCheck,
   FileCheck2,
-  FileText,
-  Globe2,
   HeartPulse,
   Mail,
-  Newspaper,
   MessageSquareText,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   Video
 } from "lucide-react";
+
+import { coreConditionPages, coreTopicContent } from "./content-core-topics";
 
 export const publicNavItems = [
   { label: "首頁", href: "/" },
   { label: "關於醫師", href: "/about" },
   { label: "疾病衛教", href: "/conditions" },
   { label: "文章", href: "/blog" },
-  { label: "影音社群", href: "/media" },
+  { label: "影音", href: "/media" },
+  { label: "第一次看診", href: "/first-visit" },
   { label: "聯絡", href: "/contact" }
 ];
 
-export const dashboardNavItems = [
-  { label: "總覽", href: "/dashboard", icon: BarChart3 },
-  { label: "審核佇列", href: "/dashboard#review-queue", icon: ClipboardCheck },
-  { label: "內容引擎", href: "/dashboard#content-engine", icon: Sparkles },
-  { label: "電子報", href: "/dashboard#newsletter", icon: Newspaper },
-  { label: "成效分析", href: "/dashboard#analytics", icon: BarChart3 },
-  { label: "公開網站", href: "/", icon: Globe2 }
-];
+export const links = {
+  hospitalProfile: "https://www.cmuh.cmu.edu.tw/Doctor/DoctorInfo?docId=D34200",
+  appointment:
+    "https://www.cmuh.cmu.edu.tw/OnlineAppointment/DoctorInfo?DocNo=D34200&Docname=%E6%96%BD%E6%95%8F%E5%A9%95&flag=first",
+  instagram: "https://www.instagram.com/dr.mj_channel/",
+  youtube: "https://www.youtube.com/@dr.mj_channel"
+};
 
 export const doctorProfile = {
-  name: "施敏婕醫師",
-  chineseName: "施敏婕醫師",
-  title: "結合皮膚、免疫與實證整合醫學的醫師衛教平台。",
   bio:
-    "MJ Channel 將皮膚疾病、過敏免疫與實證整合醫學轉化成民眾容易理解的衛教內容。這個平台同時保留嚴謹的醫療溝通流程：內容可以快速產生草稿，但公開前必須經過醫師審核。",
+    "施敏婕醫師在中國醫藥大學雙主修中醫學系與醫學系，現於中國醫藥大學附設醫院中西醫結合科服務。MJ Channel 把皮膚、免疫和兒童成長的常見疑問說清楚：哪些有研究支持，哪些還不確定，什麼時候該就醫。",
   credentials: [
-    "西醫與中醫雙背景醫師",
-    "聚焦皮膚疾病、過敏免疫、生活型態與整合醫學",
-    "長期關注醫病溝通、民眾衛教與醫學證據轉譯"
+    "中國醫藥大學中醫學系暨醫學系雙主修畢業",
+    "中國醫藥大學附設醫院中醫部受訓",
+    "中國醫藥大學附設醫院皮膚科、整形外科進修訓練",
+    "現於中國醫藥大學附設醫院中西醫結合科服務"
   ],
   interests: [
-    "異位性皮膚炎與皮膚屏障修復",
-    "慢性發炎與免疫調節",
-    "實證中醫與中西醫整合照護",
-    "健康老化與生活型態醫學"
+    "皮膚：異位性皮膚炎、濕疹、青春痘、乾癬、白斑、蕁麻疹、落髮",
+    "免疫：過敏性鼻炎、乾燥症、類風濕性關節炎的中西醫整合照護",
+    "兒童成長：長不高、體重過重、吃不下、性早熟"
   ],
   profileBlocks: [
     {
-      title: "臨床視角",
-      body: "從診斷、皮膚屏障、發炎、過敏、生活習慣與治療順從性理解皮膚症狀。"
+      title: "先把診斷弄清楚",
+      body: "先確認是什麼病、需不需要檢查，再談中醫或西醫怎麼幫忙。"
     },
     {
-      title: "整合醫學視角",
-      body: "中醫觀點與現代醫學證據並列呈現，並清楚標示適應症、證據強度與限制。"
+      title: "證據說到哪，就講到哪",
+      body: "有研究支持的會說明，還不確定的也會直接告訴您，不保證療效。"
     },
     {
-      title: "媒體溝通視角",
-      body: "每一則公開內容都以清楚、可引用、重視病人安全與可追溯審核為原則。"
+      title: "中西藥一起管理",
+      body: "請把正在用的藥都帶來，讓兩邊的治療互相配合，避免重複或衝突。"
     }
   ]
 };
 
-export const conditionPages = [
+const skinAndAirwayPages = [
   {
     title: "異位性皮膚炎",
     slug: "atopic-dermatitis",
@@ -131,12 +123,28 @@ export const conditionPages = [
   },
 ];
 
-export const medicalConditionContent = {
+export const conditionPages = [...coreConditionPages, ...skinAndAirwayPages];
+
+export const conditionGroups = [
+  {
+    title: "兒童成長",
+    slugs: ["short-stature", "childhood-overweight", "poor-appetite", "precocious-puberty"]
+  },
+  {
+    title: "免疫",
+    slugs: ["allergic-rhinitis", "sjogrens-disease", "rheumatoid-arthritis", "asthma"]
+  },
+  {
+    title: "皮膚",
+    slugs: ["atopic-dermatitis", "eczema", "acne", "psoriasis", "urticaria", "vitiligo", "hair-loss", "sensitive-skin"]
+  }
+];
+
+const skinAndAirwayContent = {
   eczema: {
     publicTitle: "濕疹反覆發作，不一定只是過敏：先分清刺激、屏障與發炎",
     subtitle:
       "濕疹是一群會造成紅、癢、乾、脫屑或滲液的皮膚發炎狀態。想要改善，重點不是一直換保養品，而是找出刺激來源、修復屏障，並在發作時控制發炎。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "皮膚科教科書 + AAD 異位性皮膚炎指引 + 接觸性皮膚炎與濕疹綜述",
     keyPoints: [
       "濕疹不是單一疾病，常見類型包含異位性皮膚炎、刺激性接觸皮膚炎、過敏性接觸皮膚炎、脂漏性皮膚炎與汗皰疹等。",
@@ -184,29 +192,6 @@ export const medicalConditionContent = {
           "不建議。頻繁更換產品反而增加刺激和接觸過敏機會。發作期應使用成分單純、低刺激的產品，並暫停非必要活性成分。"
       }
     ],
-    physicianReviewNotes: [
-      "需依台灣常見接觸過敏原與貼布測試可近性調整文字。",
-      "避免把濕疹全部寫成過敏或體質問題。",
-      "需加入感染警訊與需回診情境。",
-      "中醫內容若加入，應標示為輔助討論而非替代診斷。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "濕疹一直復發，可能不是你擦得不夠，而是刺激源一直沒有被找出來。",
-        cta: "先回想：最近洗了什麼、擦了什麼、碰了什麼。"
-      },
-      {
-        channel: "Threads",
-        hook: "手部濕疹、眼皮濕疹、嘴周濕疹如果一直反覆，要小心接觸性過敏或刺激性皮膚炎。",
-        cta: "不要一直換保養品，先讓皮膚安靜下來。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒看懂：濕疹不是單一疾病。",
-        cta: "下一集談：貼布測試在查什麼？"
-      }
-    ],
     references: [
       {
         label: "美國皮膚科醫學會 AAD：異位性皮膚炎臨床指引與濕疹相關照護架構。",
@@ -226,7 +211,6 @@ export const medicalConditionContent = {
     publicTitle: "乾癬不是傳染病：皮膚斑塊背後，是免疫發炎需要長期管理",
     subtitle:
       "乾癬常見為界線清楚、會脫屑的紅色斑塊，但它不只是皮膚表面問題，也可能和關節、代謝與心血管風險相關。治療重點是依嚴重度、部位與共病選擇長期策略。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "AAD-NPF 乾癬指引 + 皮膚科教科書 + 同儕審查期刊綜述",
     keyPoints: [
       "乾癬不是傳染病，不會因接觸皮屑而傳染給家人。",
@@ -274,29 +258,6 @@ export const medicalConditionContent = {
           "可能有關。若有晨僵、腫痛、指甲變形或腳跟痛，應告訴醫師，必要時轉介風濕免疫科評估。"
       }
     ],
-    physicianReviewNotes: [
-      "需補台灣健保給付與生物製劑條件。",
-      "關節炎警訊需與風濕科轉介情境一致。",
-      "避免對生活型態或保健品做治療保證。",
-      "需確認是否加入 PASI/BSA/DLQI 等評估工具說明。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "乾癬不是傳染病，也不是因為皮膚太髒。",
-        cta: "如果有關節痛或指甲變形，記得主動跟醫師說。"
-      },
-      {
-        channel: "Threads",
-        hook: "乾癬看起來在皮膚，其實常需要一起評估關節、代謝、壓力與生活品質。",
-        cta: "治療目標不是忍耐，而是長期穩定控制。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒破解：乾癬會不會傳染？",
-        cta: "下一集談：乾癬和關節痛的關係。"
-      }
-    ],
     references: [
       {
         label: "美國皮膚科醫學會 AAD：乾癬臨床指引頁，包含外用、光照、全身性與生物製劑治療。",
@@ -316,7 +277,6 @@ export const medicalConditionContent = {
     publicTitle: "異位性皮膚炎一直復發？先修復皮膚屏障，再談控制發炎",
     subtitle:
       "異位性皮膚炎不是單純皮膚太乾，也不是只靠擦強效藥就能長期穩定。它牽涉皮膚屏障、免疫發炎、搔癢循環、環境刺激與規律照護。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "國際臨床指引 + 皮膚科教科書 + 同儕審查期刊綜述",
     keyPoints: [
       "核心問題之一是皮膚屏障功能不穩定，保濕與刺激物管理不是輔助，而是長期控制的基礎。",
@@ -374,29 +334,6 @@ export const medicalConditionContent = {
           "若出現滲液、黃痂、疼痛、發燒、睡眠嚴重受影響、大片發炎、眼周症狀，或規律治療仍無法控制，應回診評估感染、治療強度與其他診斷可能。"
       }
     ],
-    physicianReviewNotes: [
-      "需確認台灣臨床用藥可近性與健保/自費現況。",
-      "若加入中醫內容，需補上具體證據層級，避免宣稱療效或根治。",
-      "食物過敏段落需依兒童/成人情境調整，避免民眾自行忌口。",
-      "發布前需補齊醫師個人臨床建議邊界與就醫警訊。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "異位性皮膚炎一直復發，問題可能不是藥不夠強，而是屏障還沒穩。",
-        cta: "收藏這篇，回診時和醫師討論你的發作期與穩定期照護。"
-      },
-      {
-        channel: "Threads",
-        hook: "異位性皮膚炎不是單純皮膚乾。它是屏障、免疫、搔癢循環和環境刺激一起作用。",
-        cta: "不要自己過度忌口，也不要因為害怕藥物而讓發炎拖太久。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒看懂：為什麼濕疹好了又復發？",
-        cta: "下一集談：類固醇到底能不能擦？"
-      }
-    ],
     references: [
       {
         label:
@@ -429,7 +366,6 @@ export const medicalConditionContent = {
     publicTitle: "青春痘不是只因為沒洗乾淨：粉刺、發炎、荷爾蒙與疤痕預防",
     subtitle:
       "痤瘡是一種毛囊皮脂腺單位的慢性發炎疾病，牽涉角質阻塞、皮脂分泌、Cutibacterium acnes、免疫發炎與荷爾蒙影響。治療重點不是把臉洗到乾，而是依型態與嚴重度選擇正確組合。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "AAD 2024 臨床指引 + 皮膚科教科書 + 同儕審查期刊綜述",
     keyPoints: [
       "青春痘不是髒造成的，過度清潔或磨砂反而可能刺激皮膚、讓屏障更不穩。",
@@ -492,29 +428,6 @@ export const medicalConditionContent = {
           "Isotretinoin 對嚴重、疤痕風險高或難治型痤瘡很重要，但需要醫師評估與監測。最重要的是懷孕禁忌、肝功能、血脂、皮膚黏膜乾燥與其他副作用管理。"
       }
     ],
-    physicianReviewNotes: [
-      "需確認台灣可用藥品名稱、適應症、仿單與健保/自費現況。",
-      "口服 isotretinoin 段落需加入台灣臨床實務中的避孕、抽血與追蹤規範。",
-      "荷爾蒙治療需補上禁忌症與婦產科/內分泌轉介情境。",
-      "需避免把保養品、酸類煥膚或醫美療程寫成治療保證。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "青春痘不是因為你臉沒洗乾淨。真正關鍵是粉刺阻塞、皮脂、發炎和荷爾蒙。",
-        cta: "收藏這篇，先分清楚你的痘痘是哪一型。"
-      },
-      {
-        channel: "Threads",
-        hook: "如果你一直用洗面乳、酸類、痘痘貼輪流救火，卻反覆長深層痛痘，該想的不是再洗乾淨一點，而是治療策略可能不夠。",
-        cta: "有疤痕風險時，越早控制發炎越好。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒破解：青春痘真的不是髒造成的。",
-        cta: "下一集談：口服抗生素為什麼不能一直吃？"
-      }
-    ],
     references: [
       {
         label:
@@ -547,7 +460,6 @@ export const medicalConditionContent = {
     publicTitle: "白斑不是皮膚沒洗乾淨：色素流失、免疫與治療期待一次看懂",
     subtitle:
       "白斑是黑色素細胞功能受影響或消失造成的色素脫失。它不會傳染，但可能影響外觀、自信與生活品質；治療重點是穩定病情、促進復色並設定合理期待。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "皮膚科教科書 + 國際白斑治療綜述 + 同儕審查期刊",
     keyPoints: [
       "白斑不會傳染，也不是清潔不足或皮膚髒造成。",
@@ -594,29 +506,6 @@ export const medicalConditionContent = {
           "需要。白斑區較容易曬傷，周圍皮膚曬黑後也會讓色差更明顯。防曬是日常照護的重要部分。"
       }
     ],
-    physicianReviewNotes: [
-      "需確認台灣局部 JAK 抑制劑可近性與適應症。",
-      "需補甲狀腺篩檢與自體免疫共病的臨床判斷邊界。",
-      "避免承諾復色比例或治癒。",
-      "可加入兒童、孕哺與臉部病灶用藥注意事項。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "白斑不會傳染，也不是皮膚沒洗乾淨。",
-        cta: "如果白斑短期變多，建議提早評估病情活動度。"
-      },
-      {
-        channel: "Threads",
-        hook: "白斑治療要有耐心：先看是否穩定，再談復色。手腳末端通常比臉部更難治。",
-        cta: "防曬不是可有可無，是日常照護的一部分。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒看懂：白斑為什麼不是傳染病？",
-        cta: "下一集談：白斑治療為什麼要看部位？"
-      }
-    ],
     references: [
       {
         label: "Bolognia Dermatology 第 5 版：Vitiligo 章節，分類、臨床表現與治療。",
@@ -636,7 +525,6 @@ export const medicalConditionContent = {
     publicTitle: "蕁麻疹一塊一塊冒出來：先分急性、慢性，再找警訊",
     subtitle:
       "蕁麻疹常表現為會癢、會移動、通常 24 小時內消退的風疹塊。多數急性蕁麻疹會自行緩解；若反覆超過 6 週，需評估慢性蕁麻疹與治療階梯。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "EAACI/GA2LEN/EuroGuiDerm/APAAACI 國際指引 + 過敏免疫綜述",
     keyPoints: [
       "蕁麻疹的單一疹塊通常 24 小時內會退，退了又在別處出現是常見特徵。",
@@ -684,29 +572,6 @@ export const medicalConditionContent = {
           "代表進入慢性蕁麻疹定義，不一定危險，但需要規律治療與追蹤，避免反覆發作影響睡眠與生活。"
       }
     ],
-    physicianReviewNotes: [
-      "需確認台灣 omalizumab 給付條件與自費資訊。",
-      "需避免過度簡化慢性蕁麻疹為食物過敏。",
-      "急性過敏反應警訊需寫清楚。",
-      "可補充誘發性蕁麻疹如冷、熱、壓力、運動等分類。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "蕁麻疹一直發作，不一定是你一直吃錯東西。",
-        cta: "超過 6 週反覆發作，建議評估慢性蕁麻疹。"
-      },
-      {
-        channel: "Threads",
-        hook: "蕁麻疹如果合併喉嚨緊、呼吸困難、暈眩，不要等，這可能不是普通皮膚癢。",
-        cta: "急性警訊要先處理安全。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒分辨：蕁麻疹和一般紅疹差在哪？",
-        cta: "下一集談：慢性蕁麻疹為什麼常找不到食物過敏原。"
-      }
-    ],
     references: [
       {
         label: "EAACI/GA2LEN/EuroGuiDerm/APAAACI：蕁麻疹定義、分類、診斷與治療國際指引。",
@@ -726,7 +591,6 @@ export const medicalConditionContent = {
     publicTitle: "掉髮突然變多？先看型態，再談生髮水或抽血",
     subtitle:
       "落髮原因很多，包含雄性禿、休止期落髮、圓形禿、頭皮發炎、缺鐵、甲狀腺、產後與藥物影響。治療前先分型，才不會錯過真正原因。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "皮膚科教科書 + AAD 落髮衛教 + 同儕審查綜述",
     keyPoints: [
       "掉髮要先分型：整頭變稀、髮線後退、圓形斑禿、局部斷髮或頭皮紅癢脫屑代表不同方向。",
@@ -774,29 +638,6 @@ export const medicalConditionContent = {
           "不一定。若懷疑缺鐵、甲狀腺、荷爾蒙、營養或自體免疫問題，醫師才會依病史與檢查安排抽血。"
       }
     ],
-    physicianReviewNotes: [
-      "需區分雄性禿、圓形禿、休止期落髮與疤痕性落髮。",
-      "藥物治療需補台灣核准適應症、孕哺禁忌與副作用。",
-      "需避免推銷生髮產品式語氣。",
-      "可加入女性落髮與 PCOS/缺鐵評估情境。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "掉髮變多，先別急著買生髮水。你是哪一種掉髮型態？",
-        cta: "拍下頭皮與髮線變化，回診時更容易判斷。"
-      },
-      {
-        channel: "Threads",
-        hook: "產後、感染、高壓或快速減重後幾個月才開始大量掉髮，可能是休止期落髮。",
-        cta: "先找原因，不要只怪洗髮精。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒看懂：掉髮要先看型態。",
-        cta: "下一集談：什麼是休止期落髮？"
-      }
-    ],
     references: [
       {
         label: "美國皮膚科醫學會 AAD：落髮類型與治療衛教資源。",
@@ -812,101 +653,10 @@ export const medicalConditionContent = {
       }
     ]
   },
-  "allergic-rhinitis": {
-    publicTitle: "鼻子一直過敏？不只打噴嚏，睡眠和氣喘也要一起看",
-    subtitle:
-      "過敏性鼻炎常造成打噴嚏、流鼻水、鼻塞、鼻癢與眼癢。控制不佳會影響睡眠、專注力、鼻竇與氣喘；治療需要環境控制、正確用藥與長期追蹤。",
-    reviewStatus: "醫師審核草稿",
-    evidenceLevel: "ARIA 過敏性鼻炎照護路徑 + 過敏免疫指引 + 同儕審查綜述",
-    keyPoints: [
-      "過敏性鼻炎不只是鼻水，長期鼻塞會影響睡眠、白天精神與生活品質。",
-      "常見誘因包含塵蟎、花粉、黴菌、動物皮屑、空氣污染與溫差刺激。",
-      "鼻噴類固醇是中重度或持續性鼻炎的重要治療之一，正確噴法會影響效果與副作用。",
-      "口服或鼻噴抗組織胺可改善打噴嚏、流鼻水、鼻癢，鼻塞則常需搭配其他治療。",
-      "若合併喘、胸悶、夜咳或運動後咳嗽，需評估氣喘與上下呼吸道連動。"
-    ],
-    articleSections: [
-      {
-        heading: "過敏性鼻炎不是小問題",
-        body:
-          "很多人把鼻過敏當成習慣，但長期鼻塞、睡不好、張口呼吸、注意力下降與鼻竇不適，都可能影響生活。兒童也可能因睡眠品質差而白天精神不佳。"
-      },
-      {
-        heading: "環境控制要有方向，不是把家裡消毒到無菌",
-        body:
-          "塵蟎、黴菌、花粉與動物皮屑是常見誘因。改善寢具清潔、降低潮濕、避免可見黴菌、減少香氛與煙霧刺激，比盲目大量消毒更實際。過度清潔與刺激性清潔劑反而可能讓呼吸道更敏感。"
-      },
-      {
-        heading: "鼻噴藥要噴對位置",
-        body:
-          "鼻噴類固醇常被誤會很可怕，但在正確適應症與用法下，是控制鼻塞與發炎的重要工具。噴藥時通常應避開鼻中隔方向，朝外側鼻腔噴，並規律使用一段時間才評估效果。"
-      },
-      {
-        heading: "鼻子和氣喘常常是同一條呼吸道的問題",
-        body:
-          "過敏性鼻炎和氣喘常共存。若除了鼻炎還有夜咳、喘鳴、胸悶、運動後咳嗽或反覆支氣管不適，應告訴醫師，必要時評估肺功能與氣喘控制。"
-      }
-    ],
-    faqs: [
-      {
-        question: "鼻噴類固醇會不會傷身？",
-        answer:
-          "鼻噴類固醇主要作用在鼻腔局部，正確使用下全身副作用相對低，但仍需依年齡、孕哺、鼻出血與其他狀況評估。"
-      },
-      {
-        question: "過敏原檢查一定要做嗎？",
-        answer:
-          "不一定。若症狀典型且治療反應好，可先依臨床處理；若需免疫治療或誘因不清，檢查較有幫助。"
-      },
-      {
-        question: "益生菌或保健品可以治鼻過敏嗎？",
-        answer:
-          "目前不應把保健品當作主要治療。若要使用，可作為輔助討論，但鼻炎控制仍以環境、藥物與必要時免疫治療為主。"
-      }
-    ],
-    physicianReviewNotes: [
-      "需確認台灣常見鼻噴藥品與用法圖示。",
-      "免疫治療段落可補舌下/皮下注射適應症與風險。",
-      "需加兒童、孕婦與鼻出血情境。",
-      "避免將塵蟎控制寫成單一保證療法。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "鼻過敏不是只有打噴嚏，睡不好、白天累也可能有關。",
-        cta: "如果你常鼻塞到張口呼吸，該好好控制鼻炎了。"
-      },
-      {
-        channel: "Threads",
-        hook: "鼻噴藥不是隨便噴。方向、頻率、持續時間都會影響效果。",
-        cta: "噴錯位置，可能效果差又容易流鼻血。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒看懂：鼻過敏和氣喘為什麼常一起出現？",
-        cta: "下一集談：鼻噴藥正確噴法。"
-      }
-    ],
-    references: [
-      {
-        label: "ARIA：過敏性鼻炎與氣喘連動的照護路徑與管理建議。",
-        url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7066682/"
-      },
-      {
-        label: "Bolognia Dermatology / 過敏免疫綜述：鼻炎、過敏與皮膚呼吸道共病背景。",
-        url: "https://www.elsevier.com/books/dermatology/bolognia/978-0-7020-8613-9"
-      },
-      {
-        label: "GINA：氣喘與過敏性鼻炎共病評估相關資源。",
-        url: "https://ginasthma.org/reports/"
-      }
-    ]
-  },
   asthma: {
     publicTitle: "氣喘不是喘了才需要管：慢性呼吸道發炎要靠控制，而不是硬撐",
     subtitle:
       "氣喘是一種慢性呼吸道發炎疾病，可能出現喘鳴、胸悶、咳嗽、呼吸困難，常在夜間、運動、感冒或接觸過敏原後惡化。重點是確認診斷、規律控制與急性惡化計畫。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "GINA 2026 官方報告 + 過敏免疫與呼吸道指引",
     keyPoints: [
       "氣喘症狀會波動，平常沒喘不代表呼吸道沒有發炎或風險。",
@@ -954,29 +704,6 @@ export const medicalConditionContent = {
           "多數患者在控制良好下可以運動。若運動常誘發咳嗽或喘，需要調整控制與暖身策略，而不是完全不動。"
       }
     ],
-    physicianReviewNotes: [
-      "需依 GINA 2026 更新確認用語與治療階梯。",
-      "需避免替代呼吸胸腔科個別診斷。",
-      "吸入器教學可加圖示或短影音。",
-      "急性惡化警訊需符合台灣臨床急診建議。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "氣喘不是喘了才要管。夜咳、胸悶、運動後咳嗽也可能是線索。",
-        cta: "如果救急藥越用越頻繁，代表控制可能不足。"
-      },
-      {
-        channel: "Threads",
-        hook: "吸入器不是有噴就好。技巧錯了，藥可能進不到該去的地方。",
-        cta: "回診時請醫療人員看一次你的吸入方式。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒看懂：氣喘為什麼平常沒喘也要控制？",
-        cta: "下一集談：吸入器常見錯誤。"
-      }
-    ],
     references: [
       {
         label: "GINA 2026 Reports：全球氣喘管理與預防策略、重症氣喘指引與摘要資源。",
@@ -996,7 +723,6 @@ export const medicalConditionContent = {
     publicTitle: "敏感肌不是一種膚質標籤：刺、癢、泛紅，先讓屏障安靜下來",
     subtitle:
       "敏感肌常表現為刺痛、灼熱、緊繃、癢或泛紅，但原因可能是屏障受損、玫瑰斑、接觸性皮膚炎、過度保養或術後恢復。照護重點是減少刺激、簡化保養並排除真正疾病。",
-    reviewStatus: "醫師審核草稿",
     evidenceLevel: "皮膚科教科書 + 敏感肌國際共識綜述 + AAD 皮膚照護資源",
     keyPoints: [
       "敏感肌是一組症狀描述，不等於單一診斷。",
@@ -1044,29 +770,6 @@ export const medicalConditionContent = {
           "可能是屏障受損，也可能是玫瑰斑、脂漏性皮膚炎、接觸性皮膚炎或其他問題。反覆或明顯泛紅建議看診。"
       }
     ],
-    physicianReviewNotes: [
-      "需確認是否另建玫瑰斑專頁，避免敏感肌內容過度擴張。",
-      "術後照護需依實際療程和診所 SOP 調整。",
-      "產品建議需避免商業導向與療效保證。",
-      "可加入簡化保養流程圖。"
-    ],
-    socialDrafts: [
-      {
-        channel: "Instagram 輪播圖文",
-        hook: "敏感肌發作時，不是擦越多越修復，而是先減少刺激。",
-        cta: "先保留清潔、保濕、防曬，其他活性成分暫停。"
-      },
-      {
-        channel: "Threads",
-        hook: "天然不等於低刺激。精油、香精、植物萃取也可能讓敏感肌更不舒服。",
-        cta: "皮膚正在抗議時，成分越簡單越好。"
-      },
-      {
-        channel: "YouTube Shorts 短影音",
-        hook: "30 秒看懂：敏感肌發作先做哪三件事？",
-        cta: "下一集談：怎麼把保養品重新加回來。"
-      }
-    ],
     references: [
       {
         label: "美國皮膚科醫學會 AAD：乾燥與敏感皮膚日常照護建議。",
@@ -1084,6 +787,16 @@ export const medicalConditionContent = {
   }
 };
 
+export const medicalConditionContent = { ...skinAndAirwayContent, ...coreTopicContent };
+
+// youtubeId 填入後，影音頁會自動改為可播放。
+export const videoTopics: { title: string; group: string; youtubeId?: string }[] = [
+  { title: "藥膏擦了就好，停了又癢？", group: "皮膚" },
+  { title: "類固醇藥膏，會把皮膚擦薄嗎？", group: "皮膚" },
+  { title: "有異膚，牛奶、雞蛋、海鮮，通通不能吃？", group: "皮膚" },
+  { title: "異膚的人，是不是少洗澡比較好？", group: "皮膚" }
+];
+
 export const pillars = [
   {
     title: "皮膚疾病",
@@ -1092,8 +805,13 @@ export const pillars = [
   },
   {
     title: "過敏與免疫",
-    summary: "免疫調節、慢性發炎、過敏反應與自體免疫相關主題。",
+    summary: "過敏性鼻炎、氣喘、乾燥症與類風濕性關節炎。",
     icon: ShieldCheck
+  },
+  {
+    title: "兒童成長",
+    summary: "生長曲線、骨齡、體重、食慾與青春期發育。",
+    icon: Activity
   },
   {
     title: "整合醫學",
@@ -1104,11 +822,6 @@ export const pillars = [
     title: "生活型態醫學",
     summary: "睡眠、運動、營養、壓力、預防醫學與日常健康習慣。",
     icon: Activity
-  },
-  {
-    title: "健康老化",
-    summary: "皮膚老化、發炎性老化、長壽與預防保健主題。",
-    icon: Sparkles
   },
   {
     title: "醫師筆記",
@@ -1375,96 +1088,6 @@ export const articleContent = {
   }
 };
 
-export const workflowSteps = [
-  {
-    title: "產生草稿",
-    detail: "AI 協助準備每週文章、輪播圖文、Threads、短影音與影片大綱。",
-    icon: FileText
-  },
-  {
-    title: "進入審核佇列",
-    detail: "檢查醫療宣稱、參考文獻、語氣與病人安全邊界。",
-    icon: ClipboardCheck
-  },
-  {
-    title: "醫師核准",
-    detail: "只有施敏婕醫師可以核准、退修、拒絕或安排公開發布。",
-    icon: ShieldCheck
-  },
-  {
-    title: "排程與追蹤",
-    detail: "核准後才進入社群、電子報與每月成效報告流程。",
-    icon: CalendarCheck
-  }
-];
-
-export const reviewQueue = [
-  {
-    asset: "Instagram 輪播圖文",
-    topic: "敏感肌屏障修復",
-    risk: "中等",
-    due: "週一 09:00",
-    state: "等待醫師審核"
-  },
-  {
-    asset: "網站文章",
-    topic: "乾癬與全身性發炎",
-    risk: "高",
-    due: "週二 14:30",
-    state: "引用資料確認中"
-  },
-  {
-    asset: "YouTube Shorts 腳本",
-    topic: "過敏會自己好嗎？",
-    risk: "低",
-    due: "週三 10:00",
-    state: "可送出核准"
-  }
-];
-
-export const contentEngine = [
-  { label: "Instagram", value: "3", detail: "輪播草稿", icon: BookOpen },
-  { label: "Threads", value: "3", detail: "短文草稿", icon: MessageSquareText },
-  { label: "網站文章", value: "1", detail: "SEO 衛教文章", icon: FileText },
-  { label: "YouTube Shorts", value: "1", detail: "30-60 秒腳本", icon: Video },
-  { label: "電子報", value: "1", detail: "每週一期", icon: Mail },
-  { label: "報告", value: "1", detail: "每月 PDF", icon: BarChart3 }
-];
-
-export const analytics = [
-  { metric: "網站訪客", value: "24.8k", trend: "+18%" },
-  { metric: "電子報訂閱成長", value: "3,420", trend: "+12%" },
-  { metric: "Instagram 成長", value: "41.2k", trend: "+9%" },
-  { metric: "YouTube 觀看數", value: "186k", trend: "+27%" }
-];
-
-export const mediaItems = [
-  {
-    title: "為什麼濕疹晚上更容易癢？",
-    platform: "YouTube Shorts",
-    format: "45 秒腳本",
-    status: "短影音衛教"
-  },
-  {
-    title: "門診常見的三個過敏迷思",
-    platform: "Threads",
-    format: "三則串文",
-    status: "社群衛教"
-  },
-  {
-    title: "皮膚屏障修復檢查表",
-    platform: "Instagram",
-    format: "輪播圖文",
-    status: "圖文衛教"
-  },
-  {
-    title: "不過度宣稱的整合醫學溝通",
-    platform: "LinkedIn",
-    format: "專業貼文",
-    status: "專業觀點"
-  }
-];
-
 export const contactIntents = [
   {
     title: "演講邀約",
@@ -1473,7 +1096,7 @@ export const contactIntents = [
   },
   {
     title: "媒體採訪",
-    detail: "皮膚、過敏、免疫、健康老化或整合醫學相關評論。",
+    detail: "皮膚、免疫、兒童成長或中西醫整合相關主題。",
     icon: Video
   },
   {
@@ -1488,29 +1111,3 @@ export const contactIntents = [
   }
 ];
 
-export const dashboardModules = [
-  {
-    title: "內容審核",
-    count: "3",
-    detail: "等待醫師決策的項目",
-    icon: ClipboardCheck
-  },
-  {
-    title: "編輯排程",
-    count: "5",
-    detail: "本週已排程草稿",
-    icon: CalendarCheck
-  },
-  {
-    title: "電子報",
-    count: "1",
-    detail: "本週電子報準備中",
-    icon: Newspaper
-  },
-  {
-    title: "成效分析",
-    count: "4",
-    detail: "追蹤中的成長指標",
-    icon: BarChart3
-  }
-];

@@ -9,6 +9,8 @@ const config: Config = {
     extend: {
       colors: {
         ink: "#18201f",
+        pine: "#24382f",
+        rust: "#8a3f31",
         moss: "#53685f",
         sage: "#9bb7a6",
         clay: "#c97f5b",
@@ -16,7 +18,8 @@ const config: Config = {
         paper: "#fbfaf7"
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"]
+        sans: ["-apple-system", "BlinkMacSystemFont", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "sans-serif"],
+        serif: ["Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "serif"]
       },
       boxShadow: {
         soft: "0 18px 60px rgba(24, 32, 31, 0.10)"

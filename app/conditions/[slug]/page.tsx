@@ -1,103 +1,89 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { conditionPages, medicalConditionContent } from "@/lib/content";
+import { conditionPages, links, medicalConditionContent } from "@/lib/content";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
+
+type Params = { params: { slug: string } };
+
+function find(slug: string) {
+  const page = conditionPages.find((item) => item.slug === slug);
+  const content = medicalConditionContent[slug as keyof typeof medicalConditionContent];
+  return page && content ? { page, content } : null;
+}
 
 export function generateStaticParams() {
   return conditionPages.map((condition) => ({ slug: condition.slug }));
 }
 
-export default function ConditionDetailPage({ params }: { params: { slug: string } }) {
-  const condition = conditionPages.find((item) => item.slug === params.slug);
+export function generateMetadata({ params }: Params): Metadata {
+  const found = find(params.slug);
+  return found ? { title: found.page.title, description: found.content.subtitle } : {};
+}
 
-  if (!condition) {
+export default function ConditionDetailPage({ params }: Params) {
+  const found = find(params.slug);
+
+  if (!found) {
     notFound();
   }
 
-  const content = medicalConditionContent[condition.slug as keyof typeof medicalConditionContent];
-
-  if (content) {
-    return (
-      <SiteLayout>
-        <PageIntro label="疾病衛教指南" title={content.publicTitle} body={content.subtitle} />
-
-        <section className="mx-auto grid max-w-7xl gap-8 px-5 py-16 lg:grid-cols-[0.75fr_1.25fr]">
-          <aside className="space-y-4">
-            <div className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay">證據等級</p>
-              <p className="mt-3 text-sm leading-6 text-ink/70">{content.evidenceLevel}</p>
-            </div>
-            <div className="rounded-lg border border-clay/20 bg-white p-5 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay">衛教提醒</p>
-              <p className="mt-3 text-sm leading-6 text-ink/64">
-                本頁提供一般醫學衛教，不能取代個別診斷。若症狀快速惡化、反覆發作或影響睡眠與生活，請就醫評估。
-              </p>
-            </div>
-          </aside>
-
-          <div>
-            <div className="rounded-lg border border-ink/10 bg-white p-6 shadow-sm">
-              <h2 className="text-2xl font-semibold">民眾先記住這 5 件事</h2>
-              <div className="mt-5 grid gap-3">
-                {content.keyPoints.map((point) => (
-                  <p className="rounded-lg bg-mist px-4 py-3 text-sm font-medium leading-6 text-ink/74" key={point}>
-                    {point}
-                  </p>
-                ))}
-              </div>
-            </div>
-
-            <article className="mt-8 space-y-6">
-              {content.articleSections.map((section) => (
-                <section className="rounded-lg border border-ink/10 bg-white p-6 shadow-sm" key={section.heading}>
-                  <h2 className="text-2xl font-semibold">{section.heading}</h2>
-                  <p className="mt-4 text-base leading-8 text-ink/72">{section.body}</p>
-                </section>
-              ))}
-            </article>
-
-            <section className="mt-8 rounded-lg border border-ink/10 bg-white p-6 shadow-sm">
-              <h2 className="text-2xl font-semibold">常見問題</h2>
-              <div className="mt-5 grid gap-4">
-                {content.faqs.map((faq) => (
-                  <div className="border-b border-ink/10 pb-4 last:border-b-0 last:pb-0" key={faq.question}>
-                    <h3 className="text-lg font-semibold">{faq.question}</h3>
-                    <p className="mt-2 text-sm leading-7 text-ink/68">{faq.answer}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8 rounded-lg border border-ink/10 bg-white p-6 shadow-sm">
-              <h2 className="text-2xl font-semibold">參考來源</h2>
-              <ol className="mt-5 space-y-3">
-                {content.references.map((reference) => (
-                  <li className="text-sm leading-6 text-ink/70" key={reference.url}>
-                    <a className="font-semibold text-ink underline decoration-clay/40 underline-offset-4" href={reference.url}>
-                      {reference.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          </div>
-        </section>
-      </SiteLayout>
-    );
-  }
+  const { page, content } = found;
 
   return (
     <SiteLayout>
-      <PageIntro label="疾病衛教指南" title={condition.title} body={condition.summary} />
-      <section className="mx-auto grid max-w-7xl gap-4 px-5 py-16 md:grid-cols-3">
-        {condition.sections.map((section) => (
-          <article className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm" key={section}>
-            <h2 className="text-lg font-semibold">{section}</h2>
-            <p className="mt-3 text-sm leading-6 text-ink/66">
-              此區塊已預留為醫師審核用內容。正式公開前應補上民眾容易理解的衛教文字、證據邊界與參考來源。
-            </p>
-          </article>
-        ))}
-      </section>
+      <PageIntro label={page.title} title={content.publicTitle} body={content.subtitle} />
+      <div className="mx-auto max-w-3xl px-5 py-12 md:py-16">
+        <section className="rounded-lg bg-mist p-6">
+          <h2 className="font-serif text-2xl font-bold">先記住這 {content.keyPoints.length} 件事</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-lg leading-8">
+            {content.keyPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </section>
+
+        <article className="mt-12 space-y-10">
+          {content.articleSections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="font-serif text-2xl font-bold md:text-3xl">{section.heading}</h2>
+              <p className="mt-3 text-lg leading-9 text-ink/90">{section.body}</p>
+            </section>
+          ))}
+        </article>
+
+        <section className="mt-14">
+          <h2 className="font-serif text-2xl font-bold md:text-3xl">常見問題</h2>
+          <dl className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+            {content.faqs.map((faq) => (
+              <div className="py-5" key={faq.question}>
+                <dt className="text-lg font-bold">{faq.question}</dt>
+                <dd className="mt-2 text-lg leading-8 text-ink/85">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="mt-12 rounded-lg border border-ink/15 bg-white p-6">
+          <p className="text-lg leading-8">本頁是一般衛教，不能取代個別診斷。症狀惡化、反覆發作或影響睡眠與生活時，請就醫評估。</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={links.appointment} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-bold text-white hover:bg-ink">門診掛號</a>
+            <Link href="/first-visit" className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 font-bold">看診前準備</Link>
+          </div>
+        </section>
+
+        <section className="mt-12 text-base leading-7 text-ink/80">
+          <h2 className="text-lg font-bold text-ink">參考來源</h2>
+          <p className="mt-2">證據類型：{content.evidenceLevel}</p>
+          <ol className="mt-3 list-decimal space-y-2 pl-5">
+            {content.references.map((reference) => (
+              <li key={reference.url}>
+                <a className="underline underline-offset-4 hover:text-rust" href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </SiteLayout>
   );
 }

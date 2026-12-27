@@ -1,25 +1,9 @@
 # MJ Channel
 
-Physician-centered digital media platform for Dr. Min-Chieh Shih, focused on skin, immunity, and evidence-based integrative medicine.
+施敏婕醫師的衛教網站（https://www.mjchannel.net/）。Next.js 14 + Tailwind，推送到 `main` 後由 Vercel 自動部署。
 
-## What is included
+- 皮膚與氣喘頁內容：`lib/content.ts`
+- 兒童成長、乾燥症、類風濕性關節炎、過敏性鼻炎：`lib/content-core-topics.ts`
+- 短片上線：在 `lib/content.ts` 的 `videoTopics` 填入 `youtubeId`
 
-- Next.js + TypeScript + Tailwind application scaffold
-- Generated project hero image at `public/images/mj-hero.png`
-- Public homepage sections for conditions, articles, content pillars, AI content engine, review queue, and analytics
-- Static `preview.html` that can be opened immediately without installing dependencies
-- Data-driven content definitions in `lib/content.ts`
-
-## Local development
-
-Install dependencies with a Node package manager, then run:
-
-```bash
-npm run dev
-```
-
-In this Codex macOS sandbox, Next's native SWC binary is blocked by local code-signing rules. The `predev` and `prebuild` scripts apply a local wasm fallback patch automatically before starting Next.
-
-## Medical publishing rule
-
-Medical content must remain in draft or review states until Dr. Min-Chieh Shih approves it. The review queue and content workflow are intentionally modeled around that gate.
+醫療內容修改後，請先由施敏婕醫師確認再推送到 `main`。
