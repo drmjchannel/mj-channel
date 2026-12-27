@@ -11,18 +11,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <SiteLayout>
-      <section className="border-b border-ink/10 bg-mist/70 px-5 py-12 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[0.65fr_1fr] md:items-center">
-          <Image
-            src="/images/dr-shih-portrait.jpg"
-            alt="施敏婕醫師身穿白袍的形象照"
-            width={1200}
-            height={1364}
-            priority
-            sizes="(min-width: 768px) 480px, 100vw"
-            className="mx-auto w-full rounded-lg md:w-full md:max-w-[480px]"
-          />
-          <div>
+      <section className="relative overflow-hidden bg-[#CBD4DD]">
+        <Image src="/images/dr-shih-hero.jpg" alt="施敏婕醫師身穿白袍的上半身形象照" fill priority sizes="(min-width: 768px) 2000px, 1px" className="hidden object-cover object-left-bottom md:block" />
+        <Image src="/images/dr-shih-hero-mobile.jpg" alt="施敏婕醫師身穿白袍的上半身形象照" width={1040} height={1330} priority sizes="100vw" className="block w-full md:hidden" />
+        <div className="relative mx-auto flex max-w-7xl flex-col bg-paper md:min-h-[620px] md:justify-center md:bg-transparent md:pl-[52%] lg:pl-[45%] min-[1700px]:pl-[30%]">
+          <div className="px-5 py-10 md:py-16">
             <h1 className="font-serif text-4xl font-bold md:text-5xl">施敏婕醫師</h1>
             <p className="mt-2 text-lg text-moss">Min-Chieh (Michelle) Shih, Dr. MJ</p>
             <p className="mt-6 text-lg leading-8 text-ink/85">{doctorProfile.bio}</p>
