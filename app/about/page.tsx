@@ -42,6 +42,12 @@ export default function AboutPage() {
               <li className="py-4 text-lg leading-8" key={item}>{item}</li>
             ))}
           </ul>
+          <h2 className="mt-10 font-serif text-3xl font-bold">學會會員</h2>
+          <ul className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+            {doctorProfile.memberships.map((item) => (
+              <li className="py-4 text-lg leading-8" key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
         <div>
           <h2 className="font-serif text-3xl font-bold">衛教主題</h2>
