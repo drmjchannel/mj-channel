@@ -398,7 +398,7 @@ const skinAndAirwayContent = {
       },
       {
         label:
-          "Drucker AM 等，成人異位性皮膚炎光照治療與全身性治療照護指引，Journal of the American Academy of Dermatology，2024。",
+          "Davis DMR 等，成人異位性皮膚炎光照治療與全身性治療照護指引，Journal of the American Academy of Dermatology，2024。",
         url: "https://www.jaad.org/article/S0190-9622(23)02878-5/fulltext"
       },
       {
