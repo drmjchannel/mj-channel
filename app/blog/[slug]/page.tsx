@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { articleContent, featuredArticles } from "@/lib/content";
-import { PageIntro, SiteLayout } from "@/app/components/site-shell";
+import { contentDate } from "@/lib/content-dates";
+import { ContentDates, PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 export function generateStaticParams() {
   return featuredArticles.map((article) => ({ slug: article.slug }));
@@ -19,8 +20,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       <article className="mx-auto max-w-3xl px-5 py-16">
         <div className="mb-8 flex items-center gap-3 text-sm font-semibold text-moss">
           <span>{article.readTime}</span>
-          <span className="h-1 w-1 rounded-full bg-moss" />
-          <span>{article.status}</span>
+          <ContentDates date={contentDate(article.slug)} />
         </div>
         <ArticleBody slug={article.slug} />
       </article>

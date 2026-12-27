@@ -8,7 +8,7 @@ export default function BlogPage() {
       <PageIntro
         label="文章資料庫"
         title="以實證醫學為基礎的民眾衛教文章"
-        body="文章會依主題、狀態與審核階段整理，讓醫療宣稱能在公開前被完整檢查。"
+        body="每篇文章都標示製作或更新日期，並附上參考來源。"
       />
 
       <section className="mx-auto max-w-7xl px-5 py-16">

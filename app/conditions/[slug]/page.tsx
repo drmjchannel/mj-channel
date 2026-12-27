@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { conditionPages, medicalConditionContent } from "@/lib/content";
-import { PageIntro, SiteLayout } from "@/app/components/site-shell";
+import { contentDate } from "@/lib/content-dates";
+import { ContentDates, PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 export function generateStaticParams() {
   return conditionPages.map((condition) => ({ slug: condition.slug }));
@@ -18,13 +19,16 @@ export default function ConditionDetailPage({ params }: { params: { slug: string
   if (content) {
     return (
       <SiteLayout>
-        <PageIntro label="疾病衛教指南" title={content.publicTitle} body={content.subtitle} />
+        <PageIntro label="疾病衛教" title={content.publicTitle} body={content.subtitle} />
 
         <section className="mx-auto grid max-w-7xl gap-8 px-5 py-16 lg:grid-cols-[0.75fr_1.25fr]">
           <aside className="space-y-4">
             <div className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay">證據等級</p>
               <p className="mt-3 text-sm leading-6 text-ink/70">{content.evidenceLevel}</p>
+            </div>
+            <div className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm">
+              <ContentDates date={contentDate(condition.slug)} />
             </div>
             <div className="rounded-lg border border-clay/20 bg-white p-5 shadow-sm">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay">衛教提醒</p>
