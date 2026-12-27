@@ -42,7 +42,7 @@ export default function Home() {
             <div className="border-t-4 border-rust pt-4" key={group.title}>
               <h3 className="font-serif text-2xl font-bold text-rust">{group.title}</h3>
               <ul className="mt-3">
-                {group.slugs.map((slug) => (
+                {group.featured.map((slug) => (
                   <li key={slug}>
                     <Link
                       href={`/conditions/${slug}`}
@@ -54,6 +54,9 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <Link href={`/conditions#${group.id}`} className="mt-3 inline-flex min-h-11 items-center font-bold text-rust underline underline-offset-4">
+                看全部 {group.slugs.length} 個{group.title}主題
+              </Link>
             </div>
           ))}
         </div>

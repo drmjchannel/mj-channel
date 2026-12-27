@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 
 import { coreConditionPages, coreTopicContent } from "./content-core-topics";
+import { immuneConditionPages, immuneSkinContent, skinConditionPages } from "./content-immune-skin";
+import { kidsConditionPages, kidsTopicContent } from "./content-kids";
 
 export const publicNavItems = [
   { label: "首頁", href: "/" },
@@ -32,7 +34,7 @@ export const links = {
 
 export const doctorProfile = {
   bio:
-    "施敏婕醫師為中國醫藥大學中醫學系暨醫學系雙主修畢業，現於中國醫藥大學附設醫院中西醫結合科服務，臨床專注於皮膚疾病與免疫疾病的中西醫整合治療。MJ Channel 把皮膚、免疫和兒童成長的常見疑問說清楚：哪些有研究支持，哪些還不確定，什麼時候該就醫。",
+    "施敏婕醫師為中國醫藥大學中醫學系暨醫學系雙主修畢業，現於中國醫藥大學附設醫院中西醫結合科服務，結合現代醫學診斷與中醫辨證、內服與外用中藥調理，協助患者從根本改善體質，改善免疫力；臨床專注於皮膚疾病、兒童成長與免疫疾病的中西醫整合治療，同時關注中醫家庭醫學與社區常見疾病，提供全人化的中西醫整合健康照護。MJ Channel 把皮膚、免疫和兒童成長還有中西醫整合治療的常見疑問說清楚：哪些有研究支持，哪些還不確定，什麼時候該就醫。",
   credentials: [
     "中國醫藥大學中醫學系暨醫學系雙主修畢業",
     "中國醫藥大學附設醫院中西醫結合科完訓醫師",
@@ -46,7 +48,8 @@ export const doctorProfile = {
   interests: [
     "皮膚：異位性皮膚炎、濕疹、青春痘、乾癬、白斑、蕁麻疹、落髮",
     "免疫：過敏性鼻炎、乾燥症、類風濕性關節炎的中西醫整合照護",
-    "兒童成長：長不高、體重過重、吃不下、性早熟"
+    "兒童成長：長不高、骨齡、體重過重、吃不下、性早熟，以及兒童過敏",
+    "中醫家庭醫學與社區常見疾病"
   ],
   profileBlocks: [
     {
@@ -127,22 +130,69 @@ const skinAndAirwayPages = [
   },
 ];
 
-export const conditionPages = [...coreConditionPages, ...skinAndAirwayPages];
+export const conditionPages = [
+  ...coreConditionPages,
+  ...kidsConditionPages,
+  ...immuneConditionPages,
+  ...skinAndAirwayPages,
+  ...skinConditionPages
+];
 
-export const conditionGroups = [
+// 三大類。featured 顯示在首頁，sections 顯示在疾病衛教頁。
+const conditionCategories = [
   {
-    title: "兒童成長",
-    slugs: ["short-stature", "childhood-overweight", "poor-appetite", "precocious-puberty"]
+    title: "兒童成長與健康",
+    id: "kids",
+    featured: ["short-stature", "precocious-puberty", "childhood-overweight", "poor-appetite", "bone-age", "child-allergic-rhinitis"],
+    sections: [
+      {
+        title: "成長與發育",
+        slugs: ["short-stature", "bone-age", "precocious-puberty", "puberty-growth-care", "childhood-overweight", "poor-appetite"]
+      },
+      {
+        title: "過敏、呼吸道與發燒",
+        slugs: ["child-atopic-dermatitis", "child-allergic-rhinitis", "child-asthma", "recurrent-colds", "child-snoring", "child-fever"]
+      },
+      {
+        title: "腸胃、尿床與抽動",
+        slugs: ["child-constipation", "child-abdominal-pain", "bedwetting", "tics-tourette"]
+      },
+      { title: "居家照顧", slugs: ["pediatric-tuina"] }
+    ]
   },
   {
-    title: "免疫",
-    slugs: ["allergic-rhinitis", "sjogrens-disease", "rheumatoid-arthritis", "asthma"]
+    title: "免疫與過敏",
+    id: "immune",
+    featured: ["sjogrens-disease", "rheumatoid-arthritis", "allergic-rhinitis", "asthma", "lupus", "ankylosing-spondylitis"],
+    sections: [
+      {
+        title: "自體免疫",
+        slugs: ["sjogrens-disease", "rheumatoid-arthritis", "lupus", "ankylosing-spondylitis", "autoimmune-thyroid"]
+      },
+      { title: "過敏與呼吸道", slugs: ["allergic-rhinitis", "asthma", "sinusitis", "food-allergy"] }
+    ]
   },
   {
     title: "皮膚",
-    slugs: ["atopic-dermatitis", "eczema", "acne", "psoriasis", "urticaria", "vitiligo", "hair-loss", "sensitive-skin"]
+    id: "skin",
+    featured: ["atopic-dermatitis", "eczema", "acne", "psoriasis", "urticaria", "hand-eczema"],
+    sections: [
+      {
+        title: "濕疹與過敏",
+        slugs: ["atopic-dermatitis", "eczema", "hand-eczema", "seborrheic-dermatitis", "urticaria", "sensitive-skin"]
+      },
+      {
+        title: "臉部、頭髮與其他皮膚病",
+        slugs: ["acne", "rosacea", "melasma", "psoriasis", "vitiligo", "hair-loss", "shingles"]
+      }
+    ]
   }
 ];
+
+export const conditionGroups = conditionCategories.map((category) => ({
+  ...category,
+  slugs: category.sections.flatMap((section) => section.slugs)
+}));
 
 const skinAndAirwayContent = {
   eczema: {
@@ -791,7 +841,12 @@ const skinAndAirwayContent = {
   }
 };
 
-export const medicalConditionContent = { ...skinAndAirwayContent, ...coreTopicContent };
+export const medicalConditionContent = {
+  ...skinAndAirwayContent,
+  ...coreTopicContent,
+  ...kidsTopicContent,
+  ...immuneSkinContent
+};
 
 // youtubeId 填入後，影音頁會自動改為可播放。
 export const videoTopics: { title: string; group: string; youtubeId?: string }[] = [

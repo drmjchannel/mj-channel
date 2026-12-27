@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { conditionPages, links, medicalConditionContent } from "@/lib/content";
+import { conditionGroups, conditionPages, links, medicalConditionContent } from "@/lib/content";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 type Params = { params: { slug: string } };
@@ -29,6 +29,10 @@ export default function ConditionDetailPage({ params }: Params) {
   }
 
   const { page, content } = found;
+  const section = conditionGroups.flatMap((group) => group.sections).find((item) => item.slugs.includes(page.slug));
+  const group = conditionGroups.find((item) => item.slugs.includes(page.slug));
+  const nearby = section && section.slugs.length > 1 ? section.slugs : group?.slugs ?? [];
+  const related = conditionPages.filter((item) => item.slug !== page.slug && nearby.includes(item.slug)).slice(0, 6);
 
   return (
     <SiteLayout>
@@ -71,6 +75,20 @@ export default function ConditionDetailPage({ params }: Params) {
             <Link href="/first-visit" className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 font-bold">看診前準備</Link>
           </div>
         </section>
+
+        {group && related.length > 0 ? (
+          <nav className="mt-12" aria-labelledby="related-topics">
+            <h2 id="related-topics" className="font-serif text-2xl font-bold">相關主題</h2>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/conditions/${item.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-ink/20 bg-white px-5 font-medium hover:border-rust">{item.title}</Link>
+                </li>
+              ))}
+            </ul>
+            <Link href={`/conditions#${group.id}`} className="mt-3 inline-flex min-h-11 items-center font-bold text-rust underline underline-offset-4">看全部{group.title}主題</Link>
+          </nav>
+        ) : null}
 
         <section className="mt-12 text-base leading-7 text-ink/80">
           <h2 className="text-lg font-bold text-ink">參考來源</h2>

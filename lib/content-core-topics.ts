@@ -38,7 +38,7 @@ export const coreConditionPages = [
   }
 ];
 
-type Topic = {
+export type Topic = {
   publicTitle: string;
   subtitle: string;
   evidenceLevel: string;
@@ -71,6 +71,11 @@ export const coreTopicContent: Record<string, Topic> = {
         heading: "醫師會問什麼、查什麼",
         body:
           "看診時會詢問出生體重、家族身高、飲食、睡眠、慢性疾病和用藥，再檢查身體比例和青春期發育。如果問診和檢查都沒有異常，可能只需要照骨齡，過幾個月再量一次；若懷疑甲狀腺、生長激素、腸胃或染色體等問題，才安排進一步檢查。"
+      },
+      {
+        heading: "一年該長多少，遺傳身高怎麼算",
+        body:
+          "2 歲以後到青春期前，一年大約長 5 公分；進入青春期會加快。遺傳身高可以這樣估算：男孩是（爸爸身高＋媽媽身高＋13）÷2，女孩是（爸爸身高＋媽媽身高－13）÷2，單位是公分。這只是中間值，孩子的成年身高可能高一些或低一些，不是目標，也不是上限。"
       },
       {
         heading: "日常能做的三件事",
@@ -201,6 +206,11 @@ export const coreTopicContent: Record<string, Topic> = {
           "大人決定什麼時候吃、吃什麼，孩子決定吃多少。每餐大約 20 到 30 分鐘，時間到就收走，不開電視、不滑手機。份量先給少一點，吃完再加，孩子比較有成就感。"
       },
       {
+        heading: "中醫怎麼看孩子的脾胃",
+        body:
+          "同樣是吃不下，中醫會再分幾種。吃幾口就飽、容易累、大便軟，偏脾氣虛，以健脾為主。口臭、肚子脹、睡不安穩、舌苔厚，偏積食，要先消導，不急著補。身體沉重、大便黏、體重偏重，偏脾虛濕盛。挑食、口乾、大便硬，偏胃陰不足。孩子常常不只一種，請由醫師判斷。"
+      },
+      {
         heading: "哪些情況要檢查",
         body:
           "如果生長曲線持續往下掉、體重變輕，或有嗆咳、吞嚥困難、嘔吐、血便、慢性腹瀉、反覆發燒，請先就醫。貧血、過敏、胃食道逆流和慢性疾病，都可能讓孩子吃不下。"
@@ -208,7 +218,7 @@ export const coreTopicContent: Record<string, Topic> = {
       {
         heading: "中醫可以幫什麼忙",
         body:
-          "中醫常從脾胃功能來看食慾，會一起評估排便、睡眠、流汗和舌象，再決定是否用藥。市售開胃或開脾產品的成分差異很大，請不要自行長期服用；看診時把包裝帶來，讓醫師確認。"
+          "看診時會一起評估排便、睡眠、流汗和舌象，再決定是否用藥。在家可以試試摩腹和捏脊，28 個試驗的統合分析顯示，小兒推拿可能改善食慾，但證據的可信度低。市售開胃或開脾產品的成分差異很大，請不要自行長期服用；看診時把包裝帶來，讓醫師確認。"
       }
     ],
     faqs: [
@@ -232,6 +242,10 @@ export const coreTopicContent: Record<string, Topic> = {
       {
         label: "Kerzner B 等。A practical approach to classifying and managing feeding difficulties. Pediatrics 2015.",
         url: "https://doi.org/10.1542/peds.2014-1630"
+      },
+      {
+        label: "Liang SB 等。小兒推拿治療 14 歲以下兒童厭食的統合分析. Complement Ther Med 2020.",
+        url: "https://doi.org/10.1016/j.ctim.2020.102411"
       }
     ]
   },
@@ -266,7 +280,7 @@ export const coreTopicContent: Record<string, Topic> = {
       {
         heading: "中醫可以幫什麼忙",
         body:
-          "中醫可以協助調整睡眠、體重和體質，但不能取代荷爾蒙和影像檢查，也不應延誤需要的治療。請避免自行服用成分不明的轉骨或補品，並把正在吃的產品告訴醫師。"
+          "中醫可以協助調整睡眠、體重和體質，但不能取代荷爾蒙和影像檢查，也不應延誤需要的治療。台灣一項 3,390 位兒童的回溯性研究發現，中醫組的骨齡進展比未治療組慢，但效果不如西醫治療組，而且不是隨機試驗，還需要更好的研究確認。請避免自行服用成分不明的轉骨或補品，並把正在吃的產品告訴醫師。"
       }
     ],
     faqs: [
@@ -294,6 +308,10 @@ export const coreTopicContent: Record<string, Topic> = {
       {
         label: "性早熟危險因子的系統性回顧與統合分析. Psychoneuroendocrinology 2025.",
         url: "https://doi.org/10.1016/j.psyneuen.2025.107427"
+      },
+      {
+        label: "Yu CH 等。台灣特發性性早熟兒童使用中醫藥的回溯性觀察研究. Complement Ther Med 2014.",
+        url: "https://doi.org/10.1016/j.ctim.2014.01.002"
       }
     ]
   },

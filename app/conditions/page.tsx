@@ -5,16 +5,20 @@ import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 export const metadata: Metadata = {
   title: "疾病衛教",
-  description: "兒童成長、免疫與皮膚常見問題：症狀、檢查、治療、中醫觀點與就醫時機。"
+  description: "兒童成長與健康、免疫與過敏、皮膚常見問題：症狀、檢查、治療、中醫觀點與就醫時機。"
 };
 
 export default function ConditionsPage() {
   const groups = conditionGroups.map((group) => ({
     title: group.title,
-    items: group.slugs.flatMap((slug) => {
-      const page = conditionPages.find((item) => item.slug === slug);
-      return page ? [{ title: page.title, slug: page.slug, summary: page.summary }] : [];
-    })
+    id: group.id,
+    sections: group.sections.map((section) => ({
+      title: section.title,
+      items: section.slugs.flatMap((slug) => {
+        const page = conditionPages.find((item) => item.slug === slug);
+        return page ? [{ title: page.title, slug: page.slug, summary: page.summary }] : [];
+      })
+    }))
   }));
 
   return (
