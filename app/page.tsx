@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <SiteLayout>
       <section className="bg-mist/70">
-        <div className="mx-auto max-w-7xl gap-10 md:grid md:grid-cols-[1.35fr_1fr] md:items-end">
+        <div className="mx-auto max-w-7xl gap-10 md:grid md:grid-cols-[1.2fr_1fr] md:items-end">
           <div className="px-5 pb-8 pt-10 md:self-center md:py-16">
             <h1 className="font-serif text-[2.6rem] font-black leading-[1.3] text-pine lg:text-6xl lg:leading-[1.3]">
               皮膚反覆癢，
@@ -31,13 +31,22 @@ export default function Home() {
             </div>
           </div>
           <Image
-            src="/images/dr-shih-portrait.jpg"
+            src="/images/dr-shih-upper.jpg"
             alt="施敏婕醫師身穿白袍的上半身形象照"
-            width={1004}
-            height={1574}
+            width={931}
+            height={1290}
             priority
-            sizes="(min-width: 768px) 460px, 80vw"
-            className="mx-auto block w-4/5 md:w-full md:max-w-[440px]"
+            sizes="540px"
+            className="hidden w-full max-w-[540px] md:block"
+          />
+          <Image
+            src="/images/dr-shih-portrait.jpg"
+            alt="施敏婕醫師身穿白袍的形象照"
+            width={1200}
+            height={1364}
+            priority
+            sizes="100vw"
+            className="block w-full md:hidden"
           />
         </div>
       </section>
