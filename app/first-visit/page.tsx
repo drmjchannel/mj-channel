@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { links } from "@/lib/content";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 export const metadata: Metadata = {
@@ -88,10 +87,6 @@ export default function FirstVisitPage() {
             呼吸困難、嘴唇或喉嚨腫、意識不清、劇烈疼痛，或皮膚快速擴散並合併發燒，請立即前往急診或撥打 119。
           </p>
         </div>
-
-        <a href={links.appointment} target="_blank" rel="noreferrer" className="mt-10 inline-flex min-h-12 items-center rounded-full bg-pine px-6 text-lg font-bold text-white hover:bg-ink">
-          前往院方網站掛號
-        </a>
       </section>
     </SiteLayout>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { conditionGroups, conditionPages, links, medicalConditionContent } from "@/lib/content";
+import { conditionGroups, conditionPages, medicalConditionContent } from "@/lib/content";
 import type { Reference } from "@/lib/content-core-topics";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
@@ -72,7 +72,6 @@ export default function ConditionDetailPage({ params }: Params) {
         <section className="mt-12 rounded-lg border border-ink/15 bg-white p-6">
           <p className="text-lg leading-8">本頁是一般衛教，不能取代個別診斷。症狀惡化、反覆發作或影響睡眠與生活時，請就醫評估。</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <a href={links.appointment} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-bold text-white hover:bg-ink">門診掛號</a>
             <Link href="/first-visit" className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 font-bold">看診前準備</Link>
           </div>
         </section>

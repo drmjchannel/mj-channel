@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { doctorProfile, links } from "@/lib/content";
+import { doctorProfile } from "@/lib/content";
 import { SiteLayout } from "@/app/components/site-shell";
 
 export const metadata: Metadata = {
@@ -19,10 +19,6 @@ export default function AboutPage() {
             <h1 className="font-serif text-4xl font-bold md:text-5xl">施敏婕醫師</h1>
             <p className="mt-2 text-lg text-moss">Min-Chieh (Michelle) Shih, Dr. MJ</p>
             <p className="mt-6 text-lg leading-8 text-ink/85">{doctorProfile.bio}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={links.appointment} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-pine px-5 font-bold text-white hover:bg-ink">門診掛號</a>
-              <a href={links.hospitalProfile} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-ink/25 bg-white px-5 font-bold">中國醫藥大學附設醫院介紹</a>
-            </div>
           </div>
         </div>
       </section>

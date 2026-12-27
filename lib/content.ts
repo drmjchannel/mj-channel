@@ -25,9 +25,6 @@ export const publicNavItems = [
 ];
 
 export const links = {
-  hospitalProfile: "https://www.cmuh.cmu.edu.tw/Doctor/DoctorInfo?docId=D34200",
-  appointment:
-    "https://www.cmuh.cmu.edu.tw/OnlineAppointment/DoctorInfo?DocNo=D34200&Docname=%E6%96%BD%E6%95%8F%E5%A9%95&flag=first",
   instagram: "https://www.instagram.com/dr.mj_channel/",
   youtube: "https://www.youtube.com/@dr.mj_channel"
 };
@@ -1033,10 +1030,6 @@ export const articleContent = {
       }
     ],
     references: [
-      {
-        label: "中國附醫施敏婕醫師官方介紹：中西醫結合科與皮膚免疫整合照護背景",
-        url: "https://www.cmuh.cmu.edu.tw/Doctor/DoctorInfo?docId=D34200"
-      },
       {
         label: "Bolognia Dermatology 第 5 版：皮膚發炎疾病與治療安全架構",
         url: "https://www.elsevier.com/books/dermatology/bolognia/978-0-7020-8613-9"

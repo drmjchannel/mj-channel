@@ -24,14 +24,6 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <a
-          href={links.appointment}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center rounded-full bg-pine px-5 text-[15px] font-bold text-white transition hover:bg-ink"
-        >
-          門診掛號
-        </a>
       </div>
       <nav aria-label="手機選單" className="overflow-x-auto border-t border-ink/10 lg:hidden">
         <div className="flex w-max gap-1 px-3">
@@ -60,7 +52,6 @@ export function SiteFooter() {
         <div className="flex gap-6 text-sm font-semibold">
           <a className="flex min-h-11 items-center underline underline-offset-4" href={links.youtube} target="_blank" rel="noreferrer">YouTube</a>
           <a className="flex min-h-11 items-center underline underline-offset-4" href={links.instagram} target="_blank" rel="noreferrer">Instagram</a>
-          <a className="flex min-h-11 items-center underline underline-offset-4" href={links.hospitalProfile} target="_blank" rel="noreferrer">院方介紹</a>
         </div>
       </div>
     </footer>
