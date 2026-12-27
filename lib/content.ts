@@ -3,13 +3,10 @@ import {
   BarChart3,
   BookOpen,
   CalendarCheck,
-  ClipboardCheck,
   FileCheck2,
   FileText,
-  Globe2,
   HeartPulse,
   Mail,
-  Newspaper,
   MessageSquareText,
   ShieldCheck,
   Sparkles,
@@ -24,15 +21,6 @@ export const publicNavItems = [
   { label: "文章", href: "/blog" },
   { label: "影音社群", href: "/media" },
   { label: "聯絡", href: "/contact" }
-];
-
-export const dashboardNavItems = [
-  { label: "總覽", href: "/dashboard", icon: BarChart3 },
-  { label: "審核佇列", href: "/dashboard#review-queue", icon: ClipboardCheck },
-  { label: "內容引擎", href: "/dashboard#content-engine", icon: Sparkles },
-  { label: "電子報", href: "/dashboard#newsletter", icon: Newspaper },
-  { label: "成效分析", href: "/dashboard#analytics", icon: BarChart3 },
-  { label: "公開網站", href: "/", icon: Globe2 }
 ];
 
 export const doctorProfile = {
@@ -1262,10 +1250,6 @@ export const articleContent = {
     ],
     references: [
       {
-        label: "中國附醫施敏婕醫師官方介紹：中西醫結合科與皮膚免疫整合照護背景",
-        url: "https://www.cmuh.cmu.edu.tw/Doctor/DoctorInfo?docId=D34200"
-      },
-      {
         label: "Bolognia Dermatology 第 5 版：皮膚發炎疾病與治療安全架構",
         url: "https://www.elsevier.com/books/dermatology/bolognia/978-0-7020-8613-9"
       }
@@ -1375,53 +1359,6 @@ export const articleContent = {
   }
 };
 
-export const workflowSteps = [
-  {
-    title: "產生草稿",
-    detail: "AI 協助準備每週文章、輪播圖文、Threads、短影音與影片大綱。",
-    icon: FileText
-  },
-  {
-    title: "進入審核佇列",
-    detail: "檢查醫療宣稱、參考文獻、語氣與病人安全邊界。",
-    icon: ClipboardCheck
-  },
-  {
-    title: "醫師核准",
-    detail: "只有施敏婕醫師可以核准、退修、拒絕或安排公開發布。",
-    icon: ShieldCheck
-  },
-  {
-    title: "排程與追蹤",
-    detail: "核准後才進入社群、電子報與每月成效報告流程。",
-    icon: CalendarCheck
-  }
-];
-
-export const reviewQueue = [
-  {
-    asset: "Instagram 輪播圖文",
-    topic: "敏感肌屏障修復",
-    risk: "中等",
-    due: "週一 09:00",
-    state: "等待醫師審核"
-  },
-  {
-    asset: "網站文章",
-    topic: "乾癬與全身性發炎",
-    risk: "高",
-    due: "週二 14:30",
-    state: "引用資料確認中"
-  },
-  {
-    asset: "YouTube Shorts 腳本",
-    topic: "過敏會自己好嗎？",
-    risk: "低",
-    due: "週三 10:00",
-    state: "可送出核准"
-  }
-];
-
 export const contentEngine = [
   { label: "Instagram", value: "3", detail: "輪播草稿", icon: BookOpen },
   { label: "Threads", value: "3", detail: "短文草稿", icon: MessageSquareText },
@@ -1429,13 +1366,6 @@ export const contentEngine = [
   { label: "YouTube Shorts", value: "1", detail: "30-60 秒腳本", icon: Video },
   { label: "電子報", value: "1", detail: "每週一期", icon: Mail },
   { label: "報告", value: "1", detail: "每月 PDF", icon: BarChart3 }
-];
-
-export const analytics = [
-  { metric: "網站訪客", value: "24.8k", trend: "+18%" },
-  { metric: "電子報訂閱成長", value: "3,420", trend: "+12%" },
-  { metric: "Instagram 成長", value: "41.2k", trend: "+9%" },
-  { metric: "YouTube 觀看數", value: "186k", trend: "+27%" }
 ];
 
 export const mediaItems = [
@@ -1488,29 +1418,3 @@ export const contactIntents = [
   }
 ];
 
-export const dashboardModules = [
-  {
-    title: "內容審核",
-    count: "3",
-    detail: "等待醫師決策的項目",
-    icon: ClipboardCheck
-  },
-  {
-    title: "編輯排程",
-    count: "5",
-    detail: "本週已排程草稿",
-    icon: CalendarCheck
-  },
-  {
-    title: "電子報",
-    count: "1",
-    detail: "本週電子報準備中",
-    icon: Newspaper
-  },
-  {
-    title: "成效分析",
-    count: "4",
-    detail: "追蹤中的成長指標",
-    icon: BarChart3
-  }
-];

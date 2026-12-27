@@ -96,24 +96,6 @@ export default function Home() {
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href="https://www.cmuh.cmu.edu.tw/Doctor/DoctorInfo?docId=D34200"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-moss/20 bg-mist px-5 py-3 text-sm font-bold text-ink shadow-sm transition hover:border-clay/35 hover:bg-white"
-            >
-              中國醫藥大學附設醫院施敏婕醫師網頁介紹
-              <ExternalLink size={16} />
-            </a>
-            <a
-              href="https://www.cmuh.cmu.edu.tw/OnlineAppointment/DoctorInfo?DocNo=D34200&Docname=%E6%96%BD%E6%95%8F%E5%A9%95&flag=first"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-5 py-3 text-sm font-bold text-ink shadow-sm transition hover:border-clay/40 hover:text-clay"
-            >
-              門診掛號
-              <ExternalLink size={16} />
-            </a>
-            <a
               href="https://www.instagram.com/dr.mj_channel/"
               target="_blank"
               rel="noreferrer"

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
-import { dashboardNavItems, publicNavItems } from "@/lib/content";
+import { publicNavItems } from "@/lib/content";
 
 export function SiteHeader() {
   return (
@@ -74,67 +74,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <SiteHeader />
       {children}
       <SiteFooter />
-    </main>
-  );
-}
-
-export function DashboardLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="min-h-screen bg-[#f5f6f2] text-ink">
-      <div className="grid min-h-screen lg:grid-cols-[280px_1fr]">
-        <aside className="border-r border-white/10 bg-ink px-5 py-5 text-white">
-          <Link href="/dashboard" className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-semibold text-ink">
-              MJ
-            </span>
-            <span>
-              <span className="block text-sm font-semibold leading-4">MJ Channel</span>
-              <span className="block text-xs text-white/58">後台中控台</span>
-            </span>
-          </Link>
-
-          <div className="mt-8 rounded-lg border border-white/10 bg-white/8 p-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-sage">
-              <ShieldCheck size={17} />
-              醫師審核關卡
-            </div>
-            <p className="mt-3 text-sm leading-6 text-white/66">
-              AI 產生的草稿會留在後台，必須由施敏婕醫師核准後才能公開。
-            </p>
-          </div>
-
-          <nav className="mt-8 grid gap-1">
-            {dashboardNavItems.map(({ label, href, icon: Icon }) => (
-              <Link
-                href={href}
-                className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold text-white/70 transition hover:bg-white/10 hover:text-white"
-                key={label}
-              >
-                <Icon size={17} />
-                {label}
-              </Link>
-            ))}
-          </nav>
-        </aside>
-
-        <section className="min-w-0">
-          <header className="sticky top-0 z-40 border-b border-ink/10 bg-[#f5f6f2]/92 px-5 py-4 backdrop-blur">
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-clay">內部工作區</p>
-                <p className="mt-1 text-sm text-ink/60">僅供內容審核、排程與成效分析使用。</p>
-              </div>
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm"
-              >
-                前往公開網站
-              </Link>
-            </div>
-          </header>
-          {children}
-        </section>
-      </div>
     </main>
   );
 }
