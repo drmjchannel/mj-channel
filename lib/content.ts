@@ -896,7 +896,7 @@ export const featuredArticles = [
     excerpt: "從皮膚屏障出發，幫助民眾理解搔癢、反覆發作與治療升級前的照護重點。"
   },
   {
-    title: "門診最常被問的過敏迷思",
+    title: "常見的過敏迷思",
     slug: "allergy-myths-patients-ask",
     category: "迷思破解",
     status: "衛教文章",

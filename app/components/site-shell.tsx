@@ -41,7 +41,7 @@ export function SiteHeader() {
 export function ReprintNotice({ className }: { className?: string }) {
   return (
     <p className={className}>
-      轉錄聲明：禁止任何網際網路服務業者轉錄本網站內容供人點閱。以網路搜尋或超連結方式進入本網站直接點閱者，不在此限。
+      轉錄聲明：禁止任何網際網路服務業者轉錄本網站內容供人點閱。以網路搜尋或超連結方式進入本網站直接點閱者，不在此限。轉載文字、圖片或影片，請先取得施敏婕醫師同意，並註明出處與日期。
     </p>
   );
 }
@@ -54,7 +54,7 @@ export function SiteFooter() {
           <p className="text-lg font-bold">MJ Channel｜施敏婕醫師</p>
           <p className="mt-1 text-sm leading-6 text-white/80">施敏婕醫師個人的衛教網站，不是醫療機構的網站</p>
           <p className="mt-4 max-w-xl text-sm leading-6 text-white/80">
-            本網站內容為一般衛教資訊，不能取代醫師診療。如有緊急狀況，請撥打 119 或直接前往急診。
+            本網站內容為一般衛教資訊，不能取代醫師診療，也不提供掛號、線上看診或個別診斷。如有緊急狀況，請撥打 119 或直接前往急診。
           </p>
           <ReprintNotice className="mt-3 max-w-xl text-sm leading-6 text-white/80" />
         </div>
