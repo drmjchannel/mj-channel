@@ -59,7 +59,7 @@ export const doctorProfile = {
     },
     {
       title: "中西藥一起管理",
-      body: "請把正在用的藥都帶來，讓兩邊的治療互相配合，避免重複或衝突。"
+      body: "請把正在用的藥都帶來，讓兩邊的治療互相配合，減少重複或衝突的機會。"
     }
   ]
 };
@@ -1163,3 +1163,24 @@ export const contactIntents = [
   }
 ];
 
+
+// 衛教內容的製作與更新日期。修改內文時，請把 updated 改成當天日期。
+export type ContentDates = { created: string; updated?: string };
+
+const updatedJune = (updated?: string): ContentDates => ({ created: "2026-06-27", updated });
+
+const conditionDates: Record<string, ContentDates> = Object.fromEntries(
+  [...skinAndAirwayPages.map((page) => page.slug), "allergic-rhinitis"].map((slug) => [slug, updatedJune("2026-12-27")])
+);
+
+export function getConditionDates(slug: string): ContentDates {
+  return conditionDates[slug] ?? { created: "2026-12-27" };
+}
+
+const articleDates: Record<string, ContentDates> = {
+  "evidence-based-tcm-chronic-inflammation": updatedJune("2026-12-27")
+};
+
+export function getArticleDates(slug: string): ContentDates {
+  return articleDates[slug] ?? updatedJune();
+}

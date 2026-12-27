@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { articleContent, featuredArticles } from "@/lib/content";
+import { articleContent, featuredArticles, getArticleDates } from "@/lib/content";
+import { ContentDatesLine } from "@/app/components/content-dates";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 export function generateStaticParams() {
@@ -23,8 +24,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
     <SiteLayout>
       <PageIntro label={article.category} title={article.title} body={article.excerpt} />
       <article className="mx-auto max-w-3xl px-5 py-16">
-        <div className="mb-8 flex items-center gap-3 text-sm font-semibold text-moss">
-          <span>{article.readTime}</span>
+        <div className="mb-8">
+          <ContentDatesLine dates={getArticleDates(article.slug)} />
+          <p className="text-base leading-7 text-ink/75">閱讀時間：{article.readTime}</p>
         </div>
         <ArticleBody slug={article.slug} />
       </article>

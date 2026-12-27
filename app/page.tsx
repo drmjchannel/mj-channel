@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { conditionGroups, conditionPages, doctorProfile, featuredArticles, links } from "@/lib/content";
-import { SiteLayout } from "@/app/components/site-shell";
+import { ReprintNotice, SiteLayout } from "@/app/components/site-shell";
 
 export default function Home() {
   return (
@@ -100,6 +100,14 @@ export default function Home() {
               <p className="mt-3 text-base leading-7 text-ink/75">{article.excerpt}</p>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="site-notice" className="mx-auto max-w-7xl px-5 pb-14 md:pb-20">
+        <div className="rounded-lg border-2 border-ink/20 bg-white p-6">
+          <h2 id="site-notice" className="text-xl font-bold">網站聲明</h2>
+          <p className="mt-2 text-lg leading-8">這是施敏婕醫師個人的衛教網站，不是醫療機構的網站。內容不能取代醫師診療。</p>
+          <ReprintNotice className="mt-2 text-lg leading-8" />
         </div>
       </section>
     </SiteLayout>

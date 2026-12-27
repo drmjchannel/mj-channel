@@ -3,7 +3,7 @@ import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 export const metadata: Metadata = {
   title: "第一次看診怎麼準備",
-  description: "看施敏婕醫師門診前，皮膚、免疫和兒童成長問題各要準備哪些資料。"
+  description: "看診前，皮膚、免疫和兒童成長問題各要準備哪些資料。"
 };
 
 const groups = [

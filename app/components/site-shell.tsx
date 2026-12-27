@@ -38,16 +38,25 @@ export function SiteHeader() {
   );
 }
 
+export function ReprintNotice({ className }: { className?: string }) {
+  return (
+    <p className={className}>
+      轉錄聲明：禁止任何網際網路服務業者轉錄本網站內容供人點閱。以網路搜尋或超連結方式進入本網站直接點閱者，不在此限。
+    </p>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="bg-pine px-5 py-10 text-white">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <p className="text-lg font-bold">MJ Channel｜施敏婕醫師</p>
-          <p className="mt-1 text-sm leading-6 text-white/80">中國醫藥大學附設醫院 中西醫結合科</p>
+          <p className="mt-1 text-sm leading-6 text-white/80">施敏婕醫師個人的衛教網站，不是醫療機構的網站</p>
           <p className="mt-4 max-w-xl text-sm leading-6 text-white/80">
             本網站內容為一般衛教資訊，不能取代醫師診療。如有緊急狀況，請撥打 119 或直接前往急診。
           </p>
+          <ReprintNotice className="mt-3 max-w-xl text-sm leading-6 text-white/80" />
         </div>
         <div className="flex gap-6 text-sm font-semibold">
           <a className="flex min-h-11 items-center underline underline-offset-4" href={links.youtube} target="_blank" rel="noreferrer">YouTube</a>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { conditionGroups, conditionPages, medicalConditionContent } from "@/lib/content";
+import { conditionGroups, conditionPages, getConditionDates, medicalConditionContent } from "@/lib/content";
 import type { Reference } from "@/lib/content-core-topics";
+import { ContentDatesLine } from "@/app/components/content-dates";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 type Params = { params: { slug: string } };
@@ -39,6 +40,10 @@ export default function ConditionDetailPage({ params }: Params) {
     <SiteLayout>
       <PageIntro label={page.title} title={content.publicTitle} body={content.subtitle} />
       <div className="mx-auto max-w-3xl px-5 py-12 md:py-16">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <ContentDatesLine dates={getConditionDates(page.slug)} />
+          <a href="#references" className="flex min-h-11 items-center font-bold text-rust underline underline-offset-4">看參考來源</a>
+        </div>
         <section className="rounded-lg bg-mist p-6">
           <h2 className="font-serif text-2xl font-bold">先記住這 {content.keyPoints.length} 件事</h2>
           <ul className="mt-4 list-disc space-y-3 pl-5 text-lg leading-8">
@@ -90,7 +95,7 @@ export default function ConditionDetailPage({ params }: Params) {
           </nav>
         ) : null}
 
-        <section className="mt-12 text-base leading-7 text-ink/80">
+        <section id="references" className="scroll-mt-28 mt-12 text-base leading-7 text-ink/80">
           <h2 className="text-lg font-bold text-ink">參考來源</h2>
           <p className="mt-2">證據類型：{content.evidenceLevel}</p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
