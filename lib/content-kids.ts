@@ -153,7 +153,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "什麼時候可以吃轉骨方？先確認孩子發育到哪裡",
     subtitle:
       "轉骨是身體自己的事，指青春期身高往上衝的那段時間。藥物最多是調理體質，不能啟動它，也不能保證多長幾公分。太早補，反而可能幫倒忙。",
-    evidenceLevel: "台灣初經年齡世代分析、兒童補鈣統合分析、青少年阻力訓練國際共識；轉骨方本身缺乏高品質試驗",
+    evidenceLevel: "台灣初經年齡世代分析、兒童補鈣統合分析、青少年阻力訓練國際共識；轉骨方本身缺乏高品質試驗；另參考中醫兒科專書",
     keyPoints: [
       "還沒出現第二性徵的孩子，重點是脾胃、睡眠和飲食，不是轉骨方。",
       "女孩最早的徵象通常是胸部發育，男孩是睪丸變大；變聲和長鬍子都比較晚。",
@@ -211,6 +211,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Lloyd RS 等。Position statement on youth resistance training: the 2014 International Consensus. Br J Sports Med 2014.",
         url: "https://doi.org/10.1136/bjsports-2013-092952"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 5 章。如何出版，2015."
       }
     ]
   },
@@ -218,7 +221,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "孩子癢到睡不著：異位性皮膚炎，先把保濕和藥膏用對",
     subtitle:
       "異位性皮膚炎常從嬰兒期開始，會癢、會反覆，位置隨年齡改變。多數孩子可以控制得不錯，關鍵是每天保濕，發作時足量擦藥，不要一好就停。",
-    evidenceLevel: "美國過敏氣喘免疫學會 2023 年指引；中藥部分為 Cochrane 系統性回顧，證據品質很低",
+    evidenceLevel: "美國過敏氣喘免疫學會 2023 年指引；中藥部分為 Cochrane 系統性回顧，證據品質很低；另參考中醫兒科專書",
     keyPoints: [
       "嬰兒多在臉頰和手腳外側，大一點後常在手肘內側、膝窩和脖子。",
       "每天至少擦一次保濕劑，洗完澡趁皮膚微濕時擦。",
@@ -271,6 +274,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Gu S 等。Chinese herbal medicine for atopic eczema. Cochrane Database Syst Rev 2013.",
         url: "https://doi.org/10.1002/14651858.CD008642.pub2"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 2、3 章。如何出版，2015."
       }
     ]
   },
@@ -278,7 +284,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "孩子一直揉鼻子、有黑眼圈？可能不是沒睡飽，是鼻子過敏",
     subtitle:
       "孩子不一定會說鼻子不舒服，家長常先看到的是揉鼻子、眨眼、張口睡覺和黑眼圈。控制好鼻子，睡眠和白天的精神也會跟著改善。",
-    evidenceLevel: "ARIA–EAACI 2024–2025 年鼻噴治療指引；中醫部分為台灣健保資料庫的使用調查",
+    evidenceLevel: "ARIA–EAACI 2024–2025 年鼻噴治療指引；中醫部分為台灣健保資料庫的使用調查；另參考中醫兒科專書",
     keyPoints: [
       "早晚打噴嚏、流清鼻水、鼻子癢，又沒有發燒，比較像過敏。",
       "眼睛下方暗沉、鼻樑有橫紋、常清喉嚨，都是可以觀察的線索。",
@@ -333,6 +339,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Yen HR 等。台灣過敏性鼻炎兒童使用中醫的全國性研究. Int J Pediatr Otorhinolaryngol 2015.",
         url: "https://doi.org/10.1016/j.ijporl.2015.02.002"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 2、3 章。如何出版，2015."
       }
     ]
   },
@@ -340,7 +349,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "孩子半夜咳、跑完就咳？別只當感冒，可能是氣喘",
     subtitle:
       "氣喘是呼吸道長期發炎，不喘的時候發炎也可能還在。治療分成兩部分：平常控制發炎，發作時快速打開氣管，兩種藥不能互相取代。",
-    evidenceLevel: "GINA 全球氣喘指引；中醫部分為台灣健保資料庫研究和低品質試驗的統合分析",
+    evidenceLevel: "GINA 全球氣喘指引；中醫部分為台灣健保資料庫研究和低品質試驗的統合分析；另參考中醫兒科專書",
     keyPoints: [
       "咳嗽集中在半夜、清晨、運動後或冷空氣中，要考慮氣喘。",
       "呼氣有咻咻聲、每次感冒都咳很久，也是線索。",
@@ -397,6 +406,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Song P 等。中藥輔助治療兒童咳嗽變異型氣喘的統合分析. Intern Med 2016.",
         url: "https://doi.org/10.2169/internalmedicine.55.5546"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 2 章。如何出版，2015."
       }
     ]
   },
@@ -404,7 +416,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "孩子一直感冒，是抵抗力差嗎？先算次數，再看生病的樣子",
     subtitle:
       "剛上幼兒園的孩子常常一個接一個感冒，多數是在認識新的病毒，不是免疫出問題。真正要注意的是每次病得很重、好得很慢，或生長受影響。",
-    evidenceLevel: "美國兒科醫學會衛教資料、反覆呼吸道感染危險因子統合分析、Cochrane 蜂蜜止咳回顧",
+    evidenceLevel: "美國兒科醫學會衛教資料、反覆呼吸道感染危險因子統合分析、Cochrane 蜂蜜止咳回顧；另參考中醫兒科專書",
     keyPoints: [
       "出生頭兩年，孩子感冒 8 到 10 次很常見，上托嬰或幼兒園後可能更多。",
       "兩次感冒之間會完全好、照樣長高長胖，通常可以放心。",
@@ -465,6 +477,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Kwon 等。穴位敷貼用於反覆呼吸道感染兒童的系統性回顧. Med Acupunct 2021.",
         url: "https://doi.org/10.1089/acu.2020.1444"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 2、5 章。如何出版，2015."
       }
     ]
   },
@@ -472,7 +487,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "孩子睡覺打呼，不是睡得香：先看有沒有呼吸停頓",
     subtitle:
       "偶爾感冒打呼不用緊張。如果一週有好幾晚都打呼、張口呼吸，甚至呼吸停一下再喘一大口氣，可能是腺樣體或扁桃腺太大，也可能是鼻子過敏。",
-    evidenceLevel: "美國兒科醫學會睡眠呼吸中止指引、手術與觀察的隨機試驗、鼻噴藥隨機試驗",
+    evidenceLevel: "美國兒科醫學會睡眠呼吸中止指引、手術與觀察的隨機試驗、鼻噴藥隨機試驗；另參考中醫兒科專書",
     keyPoints: [
       "常常打呼、睡覺時很用力呼吸、頭往後仰，都要請醫師評估。",
       "孩子的表現常是坐不住、易怒、注意力差，不一定是愛睏。",
@@ -528,6 +543,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Baker A 等。鼻噴 mometasone 和生理食鹽水治療兒童睡眠呼吸障礙的隨機試驗. JAMA Pediatr 2023.",
         url: "https://doi.org/10.1001/jamapediatrics.2022.5258"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 2 章。如何出版，2015."
       }
     ]
   },
@@ -535,7 +553,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "孩子發燒，先看精神，再看溫度計",
     subtitle:
       "發燒是身體對抗感染的反應，溫度高低不等於病情輕重。退燒的目的是讓孩子舒服，不是把體溫降到正常。但有些情況一刻都不能等。",
-    evidenceLevel: "美國兒科醫學會發燒與退燒藥臨床報告",
+    evidenceLevel: "美國兒科醫學會發燒與退燒藥臨床報告；另參考中醫兒科專書",
     keyPoints: [
       "三個月以下的寶寶，體溫 38 度以上就要立刻就醫。",
       "退燒後精神好、會玩、肯喝水，多半可以先在家觀察。",
@@ -583,6 +601,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Sullivan JE、Farrar HC，美國兒科醫學會。Fever and antipyretic use in children. Pediatrics 2011.",
         url: "https://doi.org/10.1542/peds.2010-3852"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 5 章。如何出版，2015."
       }
     ]
   },
@@ -839,7 +860,7 @@ export const kidsTopicContent: Record<string, Topic> = {
     publicTitle: "睡前十分鐘的親子按摩：五個在家就能做的小兒推拿",
     subtitle:
       "小兒推拿不用吃藥，也是親子相處的時間。重點是輕、慢、孩子覺得舒服。它可以當日常保健，不能取代看診和必要的治療。",
-    evidenceLevel: "推拿用於兒童食慾不振、消化不良和便祕的統合分析，證據品質偏低",
+    evidenceLevel: "推拿用於兒童食慾不振、消化不良和便祕的統合分析，證據品質偏低；另參考中醫兒科專書",
     keyPoints: [
       "適合一歲以上、當下沒有急性不舒服的孩子。",
       "力道以皮膚微微發紅、孩子不喊痛為準。",
@@ -895,6 +916,9 @@ export const kidsTopicContent: Record<string, Topic> = {
       {
         label: "Shi Q 等。推拿輔助治療兒童功能性便祕的統合分析. Healthcare 2026.",
         url: "https://doi.org/10.3390/healthcare14070901"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 3 章。如何出版，2015."
       }
     ]
   }

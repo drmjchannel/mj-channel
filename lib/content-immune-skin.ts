@@ -72,7 +72,7 @@ export const immuneSkinContent: Record<string, Topic> = {
     publicTitle: "流黃鼻涕就是鼻竇炎嗎？先看天數和變化",
     subtitle:
       "感冒幾天後鼻涕變黃很常見，多半會自己好。拖太久、好了又變嚴重，或一開始就高燒，才要懷疑細菌性鼻竇炎。",
-    evidenceLevel: "美國兒科醫學會 2013 年指引；中醫部分為台灣健保資料庫的回溯性研究",
+    evidenceLevel: "美國兒科醫學會 2013 年指引；中醫部分為台灣健保資料庫的回溯性研究；另參考中醫兒科專書",
     keyPoints: [
       "鼻涕或咳嗽超過 10 天沒有改善，要就醫評估。",
       "本來快好了，又突然發燒、鼻涕變多，也是警訊。",
@@ -124,6 +124,9 @@ export const immuneSkinContent: Record<string, Topic> = {
       {
         label: "Yen HR 等。台灣慢性鼻竇炎病人合併使用中醫的族群研究. Int Forum Allergy Rhinol 2015.",
         url: "https://doi.org/10.1002/alr.21446"
+      },
+      {
+        label: "顏宏融。《6歲前，關閉孩子的過敏基因：中醫兒科名醫的獨門秘訣》第 2 章。如何出版，2015."
       }
     ]
   },

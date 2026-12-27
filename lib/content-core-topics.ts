@@ -38,6 +38,9 @@ export const coreConditionPages = [
   }
 ];
 
+// 書籍等沒有連結的來源，可以只填 label。
+export type Reference = { label: string; url?: string };
+
 export type Topic = {
   publicTitle: string;
   subtitle: string;
@@ -45,7 +48,7 @@ export type Topic = {
   keyPoints: string[];
   articleSections: { heading: string; body: string }[];
   faqs: { question: string; answer: string }[];
-  references: { label: string; url: string }[];
+  references: Reference[];
 };
 
 export const coreTopicContent: Record<string, Topic> = {

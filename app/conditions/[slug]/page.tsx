@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { conditionGroups, conditionPages, links, medicalConditionContent } from "@/lib/content";
+import type { Reference } from "@/lib/content-core-topics";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 type Params = { params: { slug: string } };
@@ -94,9 +95,13 @@ export default function ConditionDetailPage({ params }: Params) {
           <h2 className="text-lg font-bold text-ink">參考來源</h2>
           <p className="mt-2">證據類型：{content.evidenceLevel}</p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
-            {content.references.map((reference) => (
-              <li key={reference.url}>
-                <a className="underline underline-offset-4 hover:text-rust" href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a>
+            {(content.references as Reference[]).map((reference) => (
+              <li key={reference.label}>
+                {reference.url ? (
+                  <a className="underline underline-offset-4 hover:text-rust" href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a>
+                ) : (
+                  reference.label
+                )}
               </li>
             ))}
           </ol>
