@@ -14,7 +14,7 @@ export default function Home() {
             <h1 className="font-serif text-[2.6rem] font-black leading-[1.3] text-pine lg:text-6xl lg:leading-[1.3]">
               皮膚反覆癢，
               <br />
-              口乾眼乾，
+              免疫失調，
               <br />
               孩子長不高。
             </h1>
