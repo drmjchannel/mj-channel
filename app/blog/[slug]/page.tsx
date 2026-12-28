@@ -124,6 +124,22 @@ function Section({ id, section }: { id: string; section: ArticleSection }) {
     <section id={id} className="scroll-mt-28">
       <h2 className="font-serif text-2xl font-bold md:text-3xl">{section.heading}</h2>
       <Paragraphs text={section.body} />
+      {section.video ? (
+        <figure className="mt-5">
+          <iframe
+            className="aspect-video w-full rounded-lg"
+            src={`https://www.youtube-nocookie.com/embed/${section.video.id}`}
+            title={section.video.title}
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+          <figcaption className="mt-2 text-base leading-7 text-ink/75">
+            {section.video.caption}
+            <a className="ml-1 font-bold text-rust underline underline-offset-4" href={`https://www.youtube.com/watch?v=${section.video.id}`} target="_blank" rel="noreferrer">在 YouTube 觀看</a>
+          </figcaption>
+        </figure>
+      ) : null}
       {section.table && section.table.head.length > 2 ? <StackedTable table={section.table} /> : null}
       {section.table ? (
         <div className={`mt-5 overflow-hidden rounded-lg border border-ink/15 bg-white ${section.table.head.length > 2 ? "hidden sm:block" : ""}`}>
