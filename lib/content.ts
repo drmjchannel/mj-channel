@@ -933,8 +933,10 @@ const conditionDates: Record<string, ContentDates> = Object.fromEntries(
   [...skinAndAirwayPages.map((page) => page.slug), "allergic-rhinitis"].map((slug) => [slug, updatedJune("2026-12-27")])
 );
 
+const updatedDec28 = ["bone-age", "short-stature", "puberty-growth-care"];
+
 export function getConditionDates(slug: string): ContentDates {
-  return conditionDates[slug] ?? { created: "2026-12-27" };
+  return conditionDates[slug] ?? { created: "2026-12-27", updated: updatedDec28.includes(slug) ? "2026-12-28" : undefined };
 }
 
 export function getArticleDates(slug: string): ContentDates {
