@@ -12,6 +12,7 @@ import {
 
 import { coreConditionPages, coreTopicContent } from "./content-core-topics";
 import { immuneConditionPages, immuneSkinContent, skinConditionPages } from "./content-immune-skin";
+import { longArticles, type LongArticle } from "./content-long-articles";
 import { kidsConditionPages, kidsTopicContent } from "./content-kids";
 
 export const publicNavItems = [
@@ -886,259 +887,18 @@ export const pillars = [
   }
 ];
 
-export const featuredArticles = [
-  {
-    title: "異位性皮膚炎：先修復屏障，再談進階治療",
-    slug: "atopic-dermatitis-barrier-repair",
-    category: "皮膚疾病",
-    status: "衛教文章",
-    readTime: "7 分鐘",
-    excerpt: "從皮膚屏障出發，幫助民眾理解搔癢、反覆發作與治療升級前的照護重點。"
-  },
-  {
-    title: "常見的過敏迷思",
-    slug: "allergy-myths-patients-ask",
-    category: "迷思破解",
-    status: "衛教文章",
-    readTime: "5 分鐘",
-    excerpt: "用短篇證據檢核方式，釐清過敏、免疫、食物誘發與網路常見說法。"
-  },
-  {
-    title: "慢性發炎照護中的實證中醫",
-    slug: "evidence-based-tcm-chronic-inflammation",
-    category: "整合醫學",
-    status: "衛教文章",
-    readTime: "9 分鐘",
-    excerpt: "中醫和西醫怎麼分工、怎麼一起用藥，照顧皮膚、過敏與免疫的慢性發炎。"
-  },
-  {
-    title: "醫美或治療後的敏感肌照護",
-    slug: "sensitive-skin-post-procedure",
-    category: "皮膚保健",
-    status: "衛教文章",
-    readTime: "6 分鐘",
-    excerpt: "以屏障優先為核心，安排泛紅、乾燥與重新導入保養品的步驟。"
-  },
-  {
-    title: "睡眠、搔癢與發炎循環",
-    slug: "sleep-itch-inflammation",
-    category: "生活型態醫學",
-    status: "衛教文章",
-    readTime: "8 分鐘",
-    excerpt: "用民眾聽得懂的方式解釋搔癢抓癢循環，以及睡眠安排為什麼重要。"
-  },
-  {
-    title: "膠原蛋白補充真的有效嗎？",
-    slug: "collagen-supplementation-evidence",
-    category: "迷思破解",
-    status: "衛教文章",
-    readTime: "5 分鐘",
-    excerpt: "整理膠原蛋白研究能告訴我們什麼，以及目前還不能下定論的地方。"
-  }
-];
+// 衛教文章的內文都在 lib/content-long-articles.ts，列表和閱讀時間由此自動產生。
+function articleText(article: LongArticle) {
+  return JSON.stringify([article.keyTakeaways, article.sections]).replace(/[^\u4e00-\u9fffA-Za-z0-9]/g, "");
+}
 
-export const articleContent = {
-  "atopic-dermatitis-barrier-repair": {
-    keyTakeaways: [
-      "異位性皮膚炎的長期控制不能只靠發作時擦藥，穩定期的保濕與刺激物管理同樣重要。",
-      "皮膚屏障不穩會讓乾燥、搔癢、發炎與抓癢循環互相加重。",
-      "若反覆睡不好、感染或外用治療控制不佳，應回診評估治療升級。"
-    ],
-    sections: [
-      {
-        heading: "為什麼先談屏障？",
-        body:
-          "皮膚屏障像是一道保護牆，幫助保留水分、阻隔刺激物與降低外界誘發發炎的機會。異位性皮膚炎患者常有屏障功能不穩，乾燥和搔癢會讓人反覆抓，抓傷後又更容易發炎。"
-      },
-      {
-        heading: "保濕不是保養，是治療計畫的一部分",
-        body:
-          "規律保濕、溫和清潔、避免香精與刺激性產品，是長期照護的基本功。洗澡後皮膚仍微濕時擦保濕，通常比等到很乾才補擦更有幫助。"
-      },
-      {
-        heading: "什麼時候需要進階治療？",
-        body:
-          "如果外用藥與照護已規律執行，仍反覆大片發炎、睡眠受影響、感染或生活品質明顯下降，醫師可能評估光照治療、全身性藥物、生物製劑或 JAK 抑制劑。"
-      }
-    ],
-    references: [
-      {
-        label: "AAD 異位性皮膚炎臨床指引",
-        url: "https://www.aad.org/member/clinical-quality/guidelines/atopic-dermatitis"
-      },
-      {
-        label: "Eichenfield LF 等，JAAD 2023 成人異位性皮膚炎外用治療指引",
-        url: "https://www.jaad.org/article/S0190-9622(23)00004-X/fulltext"
-      }
-    ]
-  },
-  "allergy-myths-patients-ask": {
-    keyTakeaways: [
-      "過敏不是只有食物造成，塵蟎、花粉、黴菌、動物皮屑、感染與刺激物都可能參與。",
-      "慢性蕁麻疹和鼻過敏不一定需要無限制忌口。",
-      "過敏原檢查要回到症狀與病史解讀，不能只看陽性項目就判定不能吃或不能碰。"
-    ],
-    sections: [
-      {
-        heading: "迷思一：過敏就是免疫力太差",
-        body:
-          "過敏比較像免疫系統對特定刺激反應過強或調節失衡，不是單純免疫力差。把過敏解釋成免疫力差，容易導向過度進補或忽略真正誘因。"
-      },
-      {
-        heading: "迷思二：驗到陽性就永遠不能吃",
-        body:
-          "過敏原檢查需要搭配症狀與時間關係判讀。尤其 IgE 或其他檢測若沒有對應症狀，未必代表臨床上真的會過敏。兒童或特殊族群過度忌口更要小心營養問題。"
-      },
-      {
-        heading: "迷思三：過敏體質只能靠保健品調整",
-        body:
-          "保健品不應取代正規診斷與治療。過敏性鼻炎、氣喘、異位性皮膚炎與蕁麻疹都有各自的治療階梯，環境控制、正確用藥與追蹤通常比盲目補充更重要。"
-      }
-    ],
-    references: [
-      {
-        label: "ARIA 過敏性鼻炎與氣喘照護路徑",
-        url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7066682/"
-      },
-      {
-        label: "EAACI/GA2LEN/EuroGuiDerm/APAAACI 蕁麻疹國際指引",
-        url: "https://doi.org/10.1111/all.15090"
-      }
-    ]
-  },
-  "evidence-based-tcm-chronic-inflammation": {
-    keyTakeaways: [
-      "西醫把診斷和發炎控制好，中醫調理體質與生活，兩邊分工合作。",
-      "調理體質要有具體目標，例如搔癢、睡眠、排便和疲倦，不是籠統的排毒或提升免疫力。",
-      "中藥、保健品與西藥可能有交互作用，尤其肝腎功能、孕哺與免疫抑制治療者要更謹慎。"
-    ],
-    sections: [
-      {
-        heading: "先有診斷，再談整合",
-        body:
-          "皮膚、過敏與免疫疾病，要先有清楚的診斷。中醫再從體質、睡眠、壓力、腸胃與生活型態切入，和抗發炎治療互相配合。出現警訊時，先完成必要的檢查，不要延誤治療。"
-      },
-      {
-        heading: "調理體質，要有具體目標",
-        body:
-          "中醫會先辨證，再訂出可以追蹤的目標，例如搔癢、睡眠、排便或疲倦有沒有改善，並依變化調整用藥。『根治』『排毒』『提升免疫力就會好』這類說法過度簡化，請不要輕信。"
-      },
-      {
-        heading: "安全比堆疊療法更重要",
-        body:
-          "正在使用免疫調節藥物、生物製劑、抗凝血藥、肝腎功能異常、懷孕哺乳或兒童族群，都需要更仔細評估中藥與保健品。整合照護應該讓治療更安全，而不是讓用藥變得更混亂。"
-      }
-    ],
-    references: [
-      {
-        label: "Bolognia Dermatology 第 5 版：皮膚發炎疾病與治療安全架構",
-        url: "https://www.elsevier.com/books/dermatology/bolognia/978-0-7020-8613-9"
-      }
-    ]
-  },
-  "sensitive-skin-post-procedure": {
-    keyTakeaways: [
-      "術後或治療後皮膚短期內屏障較脆弱，重點是修復、防曬與避免刺激。",
-      "不要急著加入酸類、A 醇、美白或去角質產品。",
-      "若出現越來越紅、熱、痛、膿疱、水泡或大片滲液，需回診排除感染或不良反應。"
-    ],
-    sections: [
-      {
-        heading: "術後保養先求穩，不求多",
-        body:
-          "雷射、換膚、微針或其他皮膚治療後，角質層與屏障可能短暫受影響。這段時間應以溫和清潔、保濕、防曬為主，暫停刺激性活性成分。"
-      },
-      {
-        heading: "重新導入產品要一個一個來",
-        body:
-          "皮膚穩定後，若要重新加入酸類、A 醇或美白產品，建議一次只加一種，低頻率開始，觀察數天到一週。若刺痛、灼熱或泛紅明顯，應退回簡化流程。"
-      },
-      {
-        heading: "警訊不是正常修復期",
-        body:
-          "輕微乾燥、緊繃或短暫泛紅可能是恢復過程，但若紅腫熱痛加劇、出現膿疱、水泡、大片滲液或發燒，應盡快回診。"
-      }
-    ],
-    references: [
-      {
-        label: "AAD 乾燥與敏感皮膚日常照護建議",
-        url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dry-skin-relief"
-      },
-      {
-        label: "Fitzpatrick's Dermatology 第 9/10 版：皮膚屏障、刺激與術後照護原則",
-        url: "https://accessmedicine.mhmedical.com/book.aspx?bookID=2570"
-      }
-    ]
-  },
-  "sleep-itch-inflammation": {
-    keyTakeaways: [
-      "搔癢會打斷睡眠，睡不好又可能降低癢感耐受度，形成惡性循環。",
-      "夜間熱、汗水、乾燥、壓力與抓癢習慣都可能讓濕疹或異位性皮膚炎更難控制。",
-      "改善睡眠不是替代治療，而是長期照護的一部分。"
-    ],
-    sections: [
-      {
-        heading: "為什麼晚上特別癢？",
-        body:
-          "夜間注意力變少、體溫變化、棉被悶熱、汗水、皮膚乾燥與發炎介質變化，都可能讓癢感更明顯。抓癢造成皮膚微傷口後，又會讓隔天更癢。"
-      },
-      {
-        heading: "先把睡前刺激降到最低",
-        body:
-          "睡前避免熱水久洗、過度清潔與厚重悶汗。洗澡後保濕、選擇透氣衣物與寢具、維持適當室溫，對部分患者有幫助。"
-      },
-      {
-        heading: "癢到睡不好代表控制不夠",
-        body:
-          "如果搔癢已經反覆影響睡眠，不應只靠意志力忍耐。這通常代表發炎、乾燥或誘發因子仍未控制好，應回診調整治療。"
-      }
-    ],
-    references: [
-      {
-        label: "AAD 異位性皮膚炎臨床指引",
-        url: "https://www.aad.org/member/clinical-quality/guidelines/atopic-dermatitis"
-      },
-      {
-        label: "Bolognia Dermatology 第 5 版：搔癢、濕疹與異位性皮膚炎章節",
-        url: "https://www.elsevier.com/books/dermatology/bolognia/978-0-7020-8613-9"
-      }
-    ]
-  },
-  "collagen-supplementation-evidence": {
-    keyTakeaways: [
-      "膠原蛋白補充的研究多集中在皮膚含水量、彈性與皺紋等替代指標，不能直接等同治療皮膚病。",
-      "產品劑量、型態、研究設計與利益衝突會影響解讀。",
-      "防曬、睡眠、營養均衡與不抽菸，仍是皮膚健康的基本盤。"
-    ],
-    sections: [
-      {
-        heading: "膠原蛋白吃下去，不是直接跑到臉上",
-        body:
-          "口服膠原蛋白通常會被分解成胜肽或胺基酸，再由身體利用。部分研究顯示特定膠原蛋白胜肽可能和皮膚含水量或彈性改善有關，但效果大小、產品差異與研究品質仍需謹慎解讀。"
-      },
-      {
-        heading: "保健品不能取代疾病治療",
-        body:
-          "異位性皮膚炎、乾癬、痤瘡、蕁麻疹或落髮等問題，需要先有診斷與治療策略。膠原蛋白不應被宣稱能治療這些疾病。"
-      },
-      {
-        heading: "真正穩定的皮膚照護基本功",
-        body:
-          "防曬、避免抽菸、足夠蛋白質與微量營養素、睡眠、壓力管理與規律治療，比單一保健品更重要。若有腎臟病、特殊飲食限制或懷孕哺乳，補充品應先詢問醫師。"
-      }
-    ],
-    references: [
-      {
-        label: "Bolognia Dermatology 第 5 版：皮膚老化與結締組織相關基礎",
-        url: "https://www.elsevier.com/books/dermatology/bolognia/978-0-7020-8613-9"
-      },
-      {
-        label: "Fitzpatrick's Dermatology 第 9/10 版：皮膚老化、光老化與膠原相關章節",
-        url: "https://accessmedicine.mhmedical.com/book.aspx?bookID=2570"
-      }
-    ]
-  }
-};
+export const featuredArticles = Object.entries(longArticles).map(([slug, article]) => ({
+  title: article.title,
+  slug,
+  category: article.category,
+  readTime: `${Math.max(3, Math.round(articleText(article).length / 400))} 分鐘`,
+  excerpt: article.excerpt
+}));
 
 export const contactIntents = [
   {
@@ -1177,10 +937,12 @@ export function getConditionDates(slug: string): ContentDates {
   return conditionDates[slug] ?? { created: "2026-12-27" };
 }
 
-const articleDates: Record<string, ContentDates> = {
-  "evidence-based-tcm-chronic-inflammation": updatedJune("2026-12-27")
-};
-
 export function getArticleDates(slug: string): ContentDates {
-  return articleDates[slug] ?? updatedJune();
+  const article = longArticles[slug];
+  return { created: article.created, updated: article.updated };
+}
+
+/** 和某個疾病頁相關的長文 */
+export function getRelatedArticles(conditionSlug: string) {
+  return featuredArticles.filter((article) => longArticles[article.slug].related.includes(conditionSlug));
 }

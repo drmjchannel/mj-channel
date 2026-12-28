@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { conditionGroups, conditionPages, getConditionDates, medicalConditionContent } from "@/lib/content";
+import { conditionGroups, conditionPages, getConditionDates, getRelatedArticles, medicalConditionContent } from "@/lib/content";
 import type { Reference } from "@/lib/content-core-topics";
 import { ContentDatesLine } from "@/app/components/content-dates";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
@@ -35,6 +35,8 @@ export default function ConditionDetailPage({ params }: Params) {
   const group = conditionGroups.find((item) => item.slugs.includes(page.slug));
   const nearby = section && section.slugs.length > 1 ? section.slugs : group?.slugs ?? [];
   const related = conditionPages.filter((item) => item.slug !== page.slug && nearby.includes(item.slug)).slice(0, 6);
+
+  const articles = getRelatedArticles(page.slug);
 
   return (
     <SiteLayout>
@@ -80,6 +82,19 @@ export default function ConditionDetailPage({ params }: Params) {
             <Link href="/first-visit" className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 font-bold">看診前準備</Link>
           </div>
         </section>
+
+        {articles.length > 0 ? (
+          <nav className="mt-12" aria-labelledby="more-reading">
+            <h2 id="more-reading" className="font-serif text-2xl font-bold">想看更詳細的說明</h2>
+            <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+              {articles.map((article) => (
+                <li key={article.slug}>
+                  <Link href={`/blog/${article.slug}`} className="block py-4 text-lg font-bold leading-8 text-rust underline underline-offset-4">{article.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
 
         {group && related.length > 0 ? (
           <nav className="mt-12" aria-labelledby="related-topics">

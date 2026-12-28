@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { featuredArticles } from "@/lib/content";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
-export const metadata: Metadata = { title: "衛教文章", description: "皮膚、過敏與中西醫整合的衛教文章。" };
+export const metadata: Metadata = { title: "衛教文章", description: "皮膚用藥、兒童成長、過敏免疫與中西醫整合的衛教文章。" };
 
 export default function BlogPage() {
   return (
@@ -13,13 +13,13 @@ export default function BlogPage() {
       <section className="mx-auto max-w-7xl px-5 py-16">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featuredArticles.map((article) => (
-            <Link href={`/blog/${article.slug}`} className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm" key={article.slug}>
-              <div className="flex items-center justify-between gap-4 text-xs font-bold uppercase tracking-[0.14em] text-moss">
+            <Link href={`/blog/${article.slug}`} className="rounded-lg border border-ink/10 bg-white p-6 transition hover:border-rust" key={article.slug}>
+              <div className="flex items-center justify-between gap-4 text-base font-bold text-rust">
                 <span>{article.category}</span>
-                <span>{article.readTime}</span>
+                <span className="font-normal text-ink/75">{article.readTime}</span>
               </div>
-              <h2 className="mt-5 min-h-20 text-xl font-semibold leading-7">{article.title}</h2>
-              <p className="mt-3 text-sm leading-6 text-ink/66">{article.excerpt}</p>
+              <h2 className="mt-3 text-xl font-bold leading-8">{article.title}</h2>
+              <p className="mt-3 text-base leading-7 text-ink/75">{article.excerpt}</p>
             </Link>
           ))}
         </div>
