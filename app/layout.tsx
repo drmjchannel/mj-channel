@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mjchannel.net"),
-  title: { default: "MJ Channel｜施敏婕醫師：皮膚・免疫・兒童成長", template: "%s｜MJ Channel 施敏婕醫師" },
+  title: { default: "施敏婕醫師 MJ Channel｜皮膚、免疫與兒童成長中西醫衛教", template: "%s｜施敏婕醫師" },
   description: "施敏婕醫師說明皮膚、免疫與兒童成長的常見疑問：可能原因、日常照顧、中西醫各能幫什麼，以及什麼時候該就醫。",
   openGraph: {
     siteName: "MJ Channel",

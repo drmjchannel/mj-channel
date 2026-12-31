@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { contactIntents, links } from "@/lib/content";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
-export const metadata: Metadata = {
-  title: "聯絡",
-  description: "演講、採訪與合作洽詢方式。"
-};
+export const metadata: Metadata = pageMeta({
+  title: "聯絡：演講、採訪與合作洽詢",
+  description: "施敏婕醫師 MJ Channel 的演講、媒體採訪與衛教合作洽詢方式。",
+  path: "/contact"
+});
 
 export default function ContactPage() {
   return (

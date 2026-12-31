@@ -1,12 +1,23 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { conditionGroups, conditionPages, doctorProfile, featuredArticles, links } from "@/lib/content";
+import { JsonLd } from "@/app/components/seo";
+import { pageMeta, siteLd } from "@/lib/seo";
 import { ReprintNotice, SiteLayout } from "@/app/components/site-shell";
+
+export const metadata: Metadata = pageMeta({
+  title: "施敏婕醫師 MJ Channel｜皮膚、免疫與兒童成長中西醫衛教",
+  description: "中國醫藥大學附設醫院中西醫結合科施敏婕醫師的衛教網站。說明異位性皮膚炎、濕疹、過敏、乾燥症、孩子長不高與性早熟的原因、照顧方法與就醫時機。",
+  path: "",
+  absolute: true
+});
 
 export default function Home() {
   return (
     <SiteLayout>
+      <JsonLd graph={siteLd} />
       <section className="relative overflow-hidden bg-[#CBD4DD]">
         <Image src="/images/dr-shih-hero.jpg" alt="施敏婕醫師身穿白袍的上半身形象照" fill priority sizes="(min-width: 768px) 2000px, 1px" className="hidden object-cover object-left-bottom md:block" />
         <div className="relative mx-auto flex max-w-7xl flex-col md:min-h-[620px] md:justify-center md:pl-[52%] lg:pl-[45%] min-[1700px]:pl-[30%]">

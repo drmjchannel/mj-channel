@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
+import { doctorLd, pageMeta, siteUrl } from "@/lib/seo";
 import Image from "next/image";
 import { doctorProfile } from "@/lib/content";
+import { JsonLd } from "@/app/components/seo";
 import { SiteLayout } from "@/app/components/site-shell";
 
-export const metadata: Metadata = {
-  title: "關於施敏婕醫師",
-  description: "施敏婕醫師服務於中國醫藥大學附設醫院中西醫結合科，關注皮膚、免疫與兒童成長。"
-};
+export const metadata: Metadata = pageMeta({
+  title: "施敏婕醫師介紹：學經歷與衛教主題｜MJ Channel",
+  absolute: true,
+  description: "施敏婕醫師，中國醫藥大學中醫學系暨醫學系雙主修畢業，服務於中國醫藥大學附設醫院中西醫結合科，關注皮膚、免疫與兒童成長。",
+  path: "/about"
+});
 
 export default function AboutPage() {
   return (
     <SiteLayout>
+      <JsonLd graph={[{ "@type": "ProfilePage", url: `${siteUrl}/about`, mainEntity: doctorLd }]} />
       <section className="relative overflow-hidden bg-[#CBD4DD]">
         <Image src="/images/dr-shih-hero.jpg" alt="施敏婕醫師身穿白袍的上半身形象照" fill priority sizes="(min-width: 768px) 2000px, 1px" className="hidden object-cover object-left-bottom md:block" />
         <Image src="/images/dr-shih-hero-mobile.jpg" alt="施敏婕醫師身穿白袍的上半身形象照" width={1040} height={1330} priority sizes="100vw" className="block w-full md:hidden" />

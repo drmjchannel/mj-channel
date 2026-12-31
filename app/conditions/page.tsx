@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { conditionGroups, conditionPages } from "@/lib/content";
 import { ConditionBrowser } from "@/app/components/condition-browser";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
-export const metadata: Metadata = {
-  title: "疾病衛教",
-  description: "兒童成長與健康、免疫與過敏、皮膚常見問題：症狀、檢查、治療、中醫觀點與就醫時機。"
-};
+export const metadata: Metadata = pageMeta({
+  title: "疾病衛教：皮膚、免疫過敏與兒童成長",
+  description: "異位性皮膚炎、濕疹、乾燥症、類風濕性關節炎、孩子長不高、性早熟等 39 個主題：症狀、檢查、治療、中醫觀點與就醫時機。",
+  path: "/conditions"
+});
 
 export default function ConditionsPage() {
   const groups = conditionGroups.map((group) => ({

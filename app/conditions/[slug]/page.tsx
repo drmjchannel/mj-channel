@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { conditionGroups, conditionPages, getConditionDates, getRelatedArticles, medicalConditionContent } from "@/lib/content";
 import type { Reference } from "@/lib/content-core-topics";
 import { ContentDatesLine } from "@/app/components/content-dates";
+import { Breadcrumbs, JsonLd } from "@/app/components/seo";
+import { articleLd, breadcrumbLd, conditionTitle, pageMeta } from "@/lib/seo";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
+
+// 這幾頁談的是照顧方式或狀態，不標示成疾病。
+const conditionsWithoutDisease = new Set(["bone-age", "puberty-growth-care", "pediatric-tuina", "poor-appetite", "recurrent-colds"]);
 
 type Params = { params: { slug: string } };
 
@@ -20,7 +25,14 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Params): Metadata {
   const found = find(params.slug);
-  return found ? { title: found.page.title, description: found.content.subtitle } : {};
+  return found
+    ? pageMeta({
+        title: conditionTitle(found.page.slug, found.page.title),
+        description: found.content.subtitle,
+        path: `/conditions/${found.page.slug}`,
+        dates: getConditionDates(found.page.slug)
+      })
+    : {};
 }
 
 export default function ConditionDetailPage({ params }: Params) {
@@ -38,8 +50,22 @@ export default function ConditionDetailPage({ params }: Params) {
 
   const articles = getRelatedArticles(page.slug);
 
+  const path = `/conditions/${page.slug}`;
+  const crumbs = [
+    { name: "首頁", path: "/" },
+    { name: "疾病衛教", path: "/conditions" },
+    { name: page.title, path }
+  ];
+
   return (
     <SiteLayout>
+      <JsonLd
+        graph={[
+          articleLd({ headline: content.publicTitle, description: content.subtitle, path, dates: getConditionDates(page.slug), about: conditionsWithoutDisease.has(page.slug) ? undefined : page.title }),
+          breadcrumbLd(crumbs)
+        ]}
+      />
+      <Breadcrumbs crumbs={crumbs} />
       <PageIntro label={page.title} title={content.publicTitle} body={content.subtitle} />
       <div className="mx-auto max-w-3xl px-5 py-12 md:py-16">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">

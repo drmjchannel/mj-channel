@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { links, videoTopics } from "@/lib/content";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
-export const metadata: Metadata = {
-  title: "影音",
-  description: "MJ Channel 短片，說明皮膚、免疫與兒童成長的常見疑問。"
-};
+export const metadata: Metadata = pageMeta({
+  title: "衛教影音：皮膚、免疫與兒童成長短片",
+  description: "MJ Channel 短片，一支回答一個皮膚、免疫或兒童成長的常見疑問。",
+  path: "/media"
+});
 
 export default function MediaPage() {
   const ready = videoTopics.filter((video) => video.youtubeId);

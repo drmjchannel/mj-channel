@@ -1,9 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { featuredArticles } from "@/lib/content";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
-export const metadata: Metadata = { title: "衛教文章", description: "皮膚用藥、兒童成長、過敏免疫與中西醫整合的衛教文章。" };
+export const metadata: Metadata = pageMeta({
+  title: "衛教文章：皮膚用藥、兒童成長與過敏免疫",
+  description: "類固醇藥膏分級、生物製劑、孩子身高預測、性早熟用藥、過敏迷思與中西醫結合照護，附參考來源與更新日期。",
+  path: "/blog"
+});
 
 export default function BlogPage() {
   return (

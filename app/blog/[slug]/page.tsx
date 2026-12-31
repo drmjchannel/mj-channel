@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { conditionPages, featuredArticles, getArticleDates } from "@/lib/content";
 import { longArticles, type ArticleSection } from "@/lib/content-long-articles";
 import { ContentDatesLine } from "@/app/components/content-dates";
+import { Breadcrumbs, JsonLd } from "@/app/components/seo";
+import { articleLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 type Params = { params: { slug: string } };
@@ -14,7 +16,9 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Params): Metadata {
   const article = longArticles[params.slug];
-  return article ? { title: article.title, description: article.excerpt } : {};
+  return article
+    ? pageMeta({ title: article.title, description: article.excerpt, path: `/blog/${params.slug}`, dates: getArticleDates(params.slug) })
+    : {};
 }
 
 export default function ArticlePage({ params }: Params) {
@@ -27,8 +31,17 @@ export default function ArticlePage({ params }: Params) {
 
   const related = conditionPages.filter((item) => article.related.includes(item.slug));
 
+  const path = `/blog/${params.slug}`;
+  const crumbs = [
+    { name: "首頁", path: "/" },
+    { name: "衛教文章", path: "/blog" },
+    { name: article.title, path }
+  ];
+
   return (
     <SiteLayout>
+      <JsonLd graph={[articleLd({ headline: article.title, description: article.excerpt, path, dates: getArticleDates(params.slug) }), breadcrumbLd(crumbs)]} />
+      <Breadcrumbs crumbs={crumbs} />
       <PageIntro label={article.category} title={article.title} body={article.excerpt} />
       <div className="mx-auto max-w-3xl px-5 py-12 md:py-16">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
-export const metadata: Metadata = {
-  title: "第一次看診怎麼準備",
-  description: "看診前，皮膚、免疫和兒童成長問題各要準備哪些資料。"
-};
+export const metadata: Metadata = pageMeta({
+  title: "第一次看中西醫結合科怎麼準備",
+  description: "第一次看診前，皮膚、免疫和兒童成長問題各要帶哪些資料：用藥、檢查報告、照片與生長紀錄。",
+  path: "/first-visit"
+});
 
 const groups = [
   {
