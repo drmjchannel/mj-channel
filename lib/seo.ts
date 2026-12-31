@@ -99,7 +99,7 @@ export function breadcrumbLd(crumbs: Crumb[]) {
   };
 }
 
-export function articleLd({ type = "Article", headline, description, path, dates, about }: { type?: string; headline: string; description: string; path: string; dates: ContentDates; about?: string }) {
+export function articleLd({ type = "Article", headline, description, path, dates, about, aliases, symptoms }: { type?: string; headline: string; description: string; path: string; dates: ContentDates; about?: string; aliases?: string[]; symptoms?: string[] }) {
   return {
     "@type": type,
     headline,
@@ -113,6 +113,6 @@ export function articleLd({ type = "Article", headline, description, path, dates
     dateModified: dates.updated ?? dates.created,
     author: { "@id": publisherId, "@type": "Organization", name: "MJ Channel", url: siteUrl },
     publisher: { "@id": publisherId, "@type": "Organization", name: "MJ Channel", url: siteUrl },
-    ...(about ? { about: { "@type": "MedicalCondition", name: about } } : {})
+    ...(about ? { about: { "@type": "MedicalCondition", name: about, ...(aliases ? { alternateName: aliases } : {}), ...(symptoms ? { signOrSymptom: symptoms.map((name) => ({ "@type": "MedicalSymptom", name })) } : {}) } } : {})
   };
 }

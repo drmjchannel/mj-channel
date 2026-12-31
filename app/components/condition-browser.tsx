@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 
-type Item = { title: string; slug: string; summary: string };
+type Item = { title: string; slug: string; summary: string; keywords: string };
 type Section = { title: string; items: Item[] };
 type Group = { title: string; id: string; sections: Section[] };
 
@@ -17,7 +17,7 @@ export function ConditionBrowser({ groups }: { groups: Group[] }) {
       sections: group.sections
         .map((section) => ({
           ...section,
-          items: section.items.filter((item) => !q || (item.title + item.summary + section.title + group.title).includes(q))
+          items: section.items.filter((item) => !q || (item.title + item.summary + item.keywords + section.title + group.title).includes(q))
         }))
         .filter((section) => section.items.length > 0)
     }))

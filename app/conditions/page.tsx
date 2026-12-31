@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { conditionGroups, conditionPages } from "@/lib/content";
+import { conditionSymptoms } from "@/lib/symptoms";
 import { ConditionBrowser } from "@/app/components/condition-browser";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
@@ -18,7 +19,7 @@ export default function ConditionsPage() {
       title: section.title,
       items: section.slugs.flatMap((slug) => {
         const page = conditionPages.find((item) => item.slug === slug);
-        return page ? [{ title: page.title, slug: page.slug, summary: page.summary }] : [];
+        return page ? [{ title: page.title, slug: page.slug, summary: page.summary, keywords: [...conditionSymptoms[page.slug].symptoms, ...(conditionSymptoms[page.slug].aliases ?? [])].join(" ") }] : [];
       })
     }))
   }));

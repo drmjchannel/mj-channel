@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { conditionGroups, conditionPages, doctorProfile, featuredArticles, links } from "@/lib/content";
 import { JsonLd } from "@/app/components/seo";
 import { pageMeta, siteLd } from "@/lib/seo";
+import { symptomGroups } from "@/lib/symptoms";
 import { ReprintNotice, SiteLayout } from "@/app/components/site-shell";
 
 export const metadata: Metadata = pageMeta({
@@ -34,8 +35,8 @@ export default function Home() {
               施敏婕醫師服務於中國醫藥大學附設醫院中西醫結合科。這裡說明常見原因、日常照顧方法，以及什麼時候該就醫。
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/conditions" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-pine px-6 text-base font-bold text-white hover:bg-ink">
-                查症狀與疾病 <ArrowRight size={18} aria-hidden="true" />
+              <Link href="/symptoms" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-pine px-6 text-base font-bold text-white hover:bg-ink">
+                從症狀找 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link href="/first-visit" className="inline-flex min-h-12 items-center rounded-full border border-pine bg-white/70 px-6 text-base font-bold text-pine hover:bg-white">
                 第一次看診怎麼準備
@@ -71,6 +72,18 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-14 md:pb-20">
+        <h2 className="font-serif text-3xl font-bold md:text-4xl">不知道是什麼病？從症狀找</h2>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {symptomGroups.flatMap((group) => group.items.slice(0, 4).map((item) => ({ name: item.name, id: group.id }))).map((item) => (
+            <li key={item.name}>
+              <Link href={`/symptoms#${item.id}`} className="inline-flex min-h-11 items-center rounded-full border border-ink/20 bg-white px-5 py-2 font-medium hover:border-rust">{item.name}</Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/symptoms" className="mt-4 inline-flex min-h-11 items-center font-bold text-rust underline underline-offset-4">看全部症狀</Link>
       </section>
 
       <section className="border-y border-ink/10 bg-mist/70 px-5 py-14 md:py-20">

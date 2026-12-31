@@ -6,10 +6,16 @@ import type { Reference } from "@/lib/content-core-topics";
 import { ContentDatesLine } from "@/app/components/content-dates";
 import { Breadcrumbs, JsonLd } from "@/app/components/seo";
 import { articleLd, breadcrumbLd, conditionTitle, pageMeta } from "@/lib/seo";
+import { conditionSymptoms } from "@/lib/symptoms";
+import { videoFor, videoLd } from "@/lib/videos";
+import { VideoEmbed } from "@/app/components/video-embed";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 // 這幾頁談的是照顧方式或狀態，不標示成疾病。
 const conditionsWithoutDisease = new Set(["bone-age", "puberty-growth-care", "pediatric-tuina", "poor-appetite", "recurrent-colds"]);
+
+// 每小時重新產生一次，排程的短片公開後會自動出現。
+export const revalidate = 3600;
 
 type Params = { params: { slug: string } };
 
@@ -28,7 +34,7 @@ export function generateMetadata({ params }: Params): Metadata {
   return found
     ? pageMeta({
         title: conditionTitle(found.page.slug, found.page.title),
-        description: found.content.subtitle,
+        description: `${conditionSymptoms[found.page.slug].symptoms.slice(0, 4).join("、")}？${found.content.subtitle}`,
         path: `/conditions/${found.page.slug}`,
         dates: getConditionDates(found.page.slug)
       })
@@ -50,6 +56,9 @@ export default function ConditionDetailPage({ params }: Params) {
 
   const articles = getRelatedArticles(page.slug);
 
+  const signs = conditionSymptoms[page.slug];
+  const video = videoFor(page.slug);
+
   const path = `/conditions/${page.slug}`;
   const crumbs = [
     { name: "首頁", path: "/" },
@@ -61,8 +70,9 @@ export default function ConditionDetailPage({ params }: Params) {
     <SiteLayout>
       <JsonLd
         graph={[
-          articleLd({ headline: content.publicTitle, description: content.subtitle, path, dates: getConditionDates(page.slug), about: conditionsWithoutDisease.has(page.slug) ? undefined : page.title }),
-          breadcrumbLd(crumbs)
+          articleLd({ headline: content.publicTitle, description: content.subtitle, path, dates: getConditionDates(page.slug), about: conditionsWithoutDisease.has(page.slug) ? undefined : page.title, aliases: signs.aliases, symptoms: signs.symptoms }),
+          breadcrumbLd(crumbs),
+          ...(video ? [videoLd(video)] : [])
         ]}
       />
       <Breadcrumbs crumbs={crumbs} />
@@ -80,6 +90,28 @@ export default function ConditionDetailPage({ params }: Params) {
             ))}
           </ul>
         </section>
+
+        <section className="mt-10">
+          <h2 className="font-serif text-2xl font-bold">{signs.label ?? "常見的表現"}</h2>
+          <ul className="mt-4 grid list-disc gap-x-8 gap-y-2 pl-5 text-lg leading-8 sm:grid-cols-2">
+            {signs.symptoms.map((symptom) => (
+              <li key={symptom}>{symptom}</li>
+            ))}
+          </ul>
+          {signs.aliases ? <p className="mt-4 text-base leading-7 text-ink/80">相關說法：{signs.aliases.join("、")}</p> : null}
+          <Link href="/symptoms" className="mt-1 inline-flex min-h-11 items-center font-bold text-rust underline underline-offset-4">不確定是不是？從症狀找</Link>
+        </section>
+
+        {video ? (
+          <section className="mt-12 grid items-center gap-6 rounded-lg bg-mist p-6 sm:grid-cols-[220px_1fr]">
+            <div className="mx-auto w-full max-w-[220px]"><VideoEmbed video={video} /></div>
+            <div>
+              <h2 className="font-serif text-2xl font-bold leading-snug">短片：{video.title}</h2>
+              <p className="mt-3 text-lg leading-8">{video.summary}</p>
+              <p className="mt-2 text-base text-ink/75">旁白為 AI 語音。</p>
+            </div>
+          </section>
+        ) : null}
 
         <article className="mt-12 space-y-10">
           {content.articleSections.map((section) => (

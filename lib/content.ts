@@ -18,6 +18,7 @@ import { kidsConditionPages, kidsTopicContent } from "./content-kids";
 export const publicNavItems = [
   { label: "首頁", href: "/" },
   { label: "關於醫師", href: "/about" },
+  { label: "從症狀找", href: "/symptoms" },
   { label: "疾病衛教", href: "/conditions" },
   { label: "文章", href: "/blog" },
   { label: "影音", href: "/media" },
@@ -847,13 +848,6 @@ export const medicalConditionContent = {
 };
 
 // youtubeId 填入後，影音頁會自動改為可播放。
-export const videoTopics: { title: string; group: string; youtubeId?: string }[] = [
-  { title: "藥膏擦了就好，停了又癢？", group: "皮膚" },
-  { title: "類固醇藥膏，會把皮膚擦薄嗎？", group: "皮膚" },
-  { title: "有異膚，牛奶、雞蛋、海鮮，通通不能吃？", group: "皮膚" },
-  { title: "異膚的人，是不是少洗澡比較好？", group: "皮膚" }
-];
-
 export const pillars = [
   {
     title: "皮膚疾病",
@@ -933,10 +927,9 @@ const conditionDates: Record<string, ContentDates> = Object.fromEntries(
   [...skinAndAirwayPages.map((page) => page.slug), "allergic-rhinitis"].map((slug) => [slug, updatedJune("2026-12-27")])
 );
 
-const updatedDec28 = ["bone-age", "short-stature", "puberty-growth-care"];
-
+// 2026-12-31 各疾病頁都加上了常見表現與俗稱。
 export function getConditionDates(slug: string): ContentDates {
-  return conditionDates[slug] ?? { created: "2026-12-27", updated: updatedDec28.includes(slug) ? "2026-12-28" : undefined };
+  return { created: conditionDates[slug]?.created ?? "2026-12-27", updated: "2026-12-31" };
 }
 
 export function getArticleDates(slug: string): ContentDates {
