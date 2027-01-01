@@ -40,7 +40,19 @@ export const conditionSymptoms: Record<string, Entry> = {
   rosacea: { symptoms: ["臉頰、鼻子反覆泛紅", "臉發燙", "臉部灼熱刺痛", "看得到細血管", "像痘痘的紅疹"], aliases: ["酒糟性皮膚炎", "玫瑰斑", "酒糟鼻"] },
   "seborrheic-dermatitis": { symptoms: ["頭皮屑洗不掉", "頭皮癢", "鼻翼兩側脫皮", "眉毛、耳後發紅脫屑"], aliases: ["脂漏性濕疹", "脂漏性頭皮"] },
   melasma: { symptoms: ["兩頰對稱的褐色斑", "額頭、上唇有褐斑", "曬太陽後顏色變深"], aliases: ["黑斑", "黃褐斑"] },
-  shingles: { symptoms: ["身體一側刺痛", "皮膚灼熱、碰到衣服就痛", "成片水泡", "疹子好了還會痛"], aliases: ["皮蛇", "帶狀皰疹", "疱疹後神經痛"] }
+  shingles: { symptoms: ["身體一側刺痛", "皮膚灼熱、碰到衣服就痛", "成片水泡", "疹子好了還會痛"], aliases: ["皮蛇", "帶狀皰疹", "疱疹後神經痛"] },
+  hypertension: { label: "常見的情況", symptoms: ["多半沒有感覺", "居家血壓平均 130/80 以上", "頭脹、頭暈", "一進診間血壓就變高"], aliases: ["血壓高", "血壓偏高", "三高"] },
+  "high-cholesterol": { label: "常見的情況", symptoms: ["多半沒有感覺", "健檢壞膽固醇紅字", "三酸甘油酯過高", "眼皮或手肘長黃色脂肪瘤"], aliases: ["膽固醇過高", "高膽固醇", "血脂異常", "三高"] },
+  "metabolic-syndrome": { label: "常見的情況", symptoms: ["腰圍過粗", "空腹血糖偏高", "血壓偏高", "三酸甘油酯偏高", "好膽固醇偏低", "容易累、水腫"], aliases: ["肥胖", "減重", "內臟脂肪", "三高"] },
+  "common-cold": { symptoms: ["流鼻水", "喉嚨痛", "怕冷", "咳嗽有痰", "發燒", "身體痠痛"], aliases: ["風寒", "風熱", "上呼吸道感染"] },
+  "acid-reflux": { symptoms: ["胸口灼熱", "胃酸往上衝", "喉嚨卡卡", "久咳", "早上聲音沙啞", "打嗝、脹氣"], aliases: ["火燒心", "胃酸逆流", "溢赤酸"] },
+  "knee-osteoarthritis": { symptoms: ["上下樓梯膝蓋痛", "久坐站起來卡卡的", "早上僵硬不到 30 分鐘", "膝蓋痠軟沒力", "天冷更痛"], aliases: ["膝蓋退化", "退化性關節炎", "膝蓋痛"] },
+  insomnia: { symptoms: ["躺很久睡不著", "半夜醒來睡不回去", "太早醒", "多夢", "白天沒精神"], aliases: ["睡不著", "睡眠障礙", "不寐"] },
+  headache: { symptoms: ["兩側緊緊悶悶的", "單側抽痛", "怕光、怕吵", "噁心想吐", "肩頸僵硬"], aliases: ["偏頭痛", "緊縮型頭痛", "緊張型頭痛"] },
+  "menstrual-pain": { symptoms: ["下腹痛", "痛到要請假", "一年比一年痛", "平常也骨盆痛", "性交痛"], aliases: ["痛經", "生理痛", "巧克力囊腫", "子宮內膜異位"] },
+  menopause: { label: "常見的變化", symptoms: ["潮熱、流汗", "睡不好", "心悸", "情緒起伏", "月經不規則", "陰道乾澀"], aliases: ["停經", "更年期症候群", "熱潮紅"] },
+  pcos: { symptoms: ["月經超過 35 天才來", "長痘痘", "體毛變多", "體重增加", "不容易懷孕"], aliases: ["多囊", "多囊卵巢", "PCOS", "月經不規則"] },
+  "first-period": { label: "家長常想知道", symptoms: ["第一次月經怎麼準備", "月經隔很久才來", "來了還會不會長高", "要不要喝四物湯"], aliases: ["初經", "初潮", "女兒第一次月經"] }
 };
 
 export type SymptomItem = { name: string; also?: string; hint: string; slugs: string[] };
@@ -100,6 +112,28 @@ export const symptomGroups: SymptomGroup[] = [
       { name: "孩子肚子痛、脹氣、便祕", also: "好幾天沒大便", hint: "固定痛在右下腹、痛到半夜醒來、血便或綠色嘔吐，要就醫。", slugs: ["child-abdominal-pain", "child-constipation"] },
       { name: "孩子尿床", hint: "五歲以後仍尿床才算夜尿症。突然又開始尿床，而且很渴、尿多、變瘦，要馬上檢查血糖。", slugs: ["bedwetting"] },
       { name: "孩子一直眨眼、清喉嚨、聳肩", hint: "可能是過敏，也可能是抽動；錄影給醫師看最清楚。", slugs: ["tics-tourette", "child-allergic-rhinitis"] }
+    ]
+  },
+  {
+    id: "daily",
+    title: "頭痛、睡眠、腸胃與三高",
+    items: [
+      { name: "頭痛、頭悶、單側抽痛", also: "偏頭痛、後腦緊緊的", hint: "兩側緊緊的多是緊縮型；單側抽痛又怕光、想吐，多是偏頭痛。突然發生、從來沒有這麼痛過，請立刻打 119。", slugs: ["headache"] },
+      { name: "睡不著、半夜醒來", also: "淺眠、多夢、太早醒", hint: "每週三晚以上、持續三個月並影響白天精神，就是慢性失眠。", slugs: ["insomnia", "menopause"] },
+      { name: "火燒心、胃酸往上衝、喉嚨卡卡", also: "溢赤酸、打嗝", hint: "常和吃太飽、太晚吃有關。吞嚥困難、吐血、黑便或變瘦，要儘快就醫。", slugs: ["acid-reflux"] },
+      { name: "喉嚨痛、流鼻水、怕冷、發燒", also: "感冒、風寒、風熱", hint: "一般感冒一到兩週內會好。突然高燒、全身痠痛，要考慮流感。", slugs: ["common-cold", "sinusitis"] },
+      { name: "上下樓梯膝蓋痛", also: "膝蓋卡卡、蹲下去站不起來", hint: "休息會好、早上僵硬不到 30 分鐘，比較像退化。突然紅腫熱痛又發燒，要立刻就醫。", slugs: ["knee-osteoarthritis", "rheumatoid-arthritis"] },
+      { name: "健檢紅字：血壓、膽固醇、腰圍", also: "三高、肚子變大", hint: "多半沒有感覺，更要定期量。五項代謝指標有三項異常，就是代謝症候群。", slugs: ["hypertension", "high-cholesterol", "metabolic-syndrome"] }
+    ]
+  },
+  {
+    id: "women",
+    title: "月經與更年期",
+    items: [
+      { name: "經痛、下腹痛", also: "生理痛、痛經", hint: "痛到要請假，或一年比一年痛，要評估子宮內膜異位症。", slugs: ["menstrual-pain"] },
+      { name: "月經很久才來、長痘痘、體毛變多", also: "月經不規則", hint: "超過三個月沒來要就醫，並先確認有沒有懷孕。", slugs: ["pcos", "acne"] },
+      { name: "潮熱、流汗、心情起伏", also: "更年期", hint: "停經後又出血，不論多少都要檢查。", slugs: ["menopause", "insomnia"] },
+      { name: "女兒第一次月經", also: "初經、月經剛開始不規則", hint: "前兩三年不規則很常見。一到兩小時就濕透一片衛生棉，要儘快就醫。", slugs: ["first-period", "precocious-puberty", "short-stature"] }
     ]
   }
 ];

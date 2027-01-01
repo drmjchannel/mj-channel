@@ -46,6 +46,18 @@ const conditionTitles: Record<string, string> = {
   rosacea: "酒糟肌（玫瑰斑）：臉紅發燙的原因與治療",
   "seborrheic-dermatitis": "脂漏性皮膚炎：頭皮屑、鼻翼脫皮怎麼辦",
   melasma: "肝斑：成因、防曬與治療選擇",
+  hypertension: "高血壓怎麼辦？居家量血壓、治療與中醫調理",
+  "high-cholesterol": "高血脂、膽固醇過高：紅麴、飲食與中西醫治療",
+  "metabolic-syndrome": "代謝症候群與體重管理：腰圍標準與中醫體質",
+  "common-cold": "感冒怎麼辦？風寒風熱分辨與中西醫照顧",
+  "acid-reflux": "胃食道逆流：火燒心、喉嚨卡卡的中西醫調理",
+  "knee-osteoarthritis": "退化性膝關節炎：膝蓋痛的運動、針灸與治療",
+  insomnia: "失眠、睡不著怎麼辦？原因、穴位與中西醫治療",
+  headache: "頭痛、偏頭痛怎麼辦？穴位按壓、針灸與就醫警訊",
+  "menstrual-pain": "經痛、子宮內膜異位症：緩解方法與中西醫治療",
+  menopause: "更年期潮熱、失眠怎麼辦？中西醫照顧方法",
+  pcos: "多囊性卵巢症候群：月經不來、痘痘與中西醫調理",
+  "first-period": "女兒初經來了怎麼辦？準備、正常範圍與中醫保健",
   shingles: "帶狀疱疹（皮蛇）：症狀、就醫時機與疫苗"
 };
 

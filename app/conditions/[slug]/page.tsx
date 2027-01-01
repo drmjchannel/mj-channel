@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { conditionGroups, conditionPages, getConditionDates, getRelatedArticles, medicalConditionContent } from "@/lib/content";
-import type { Reference } from "@/lib/content-core-topics";
+import type { Reference, Topic } from "@/lib/content-core-topics";
+import { talksFor } from "@/lib/talks";
 import { ContentDatesLine } from "@/app/components/content-dates";
+import { TalkCard } from "@/app/components/talk-card";
 import { Breadcrumbs, JsonLd } from "@/app/components/seo";
 import { articleLd, breadcrumbLd, conditionTitle, pageMeta } from "@/lib/seo";
 import { conditionSymptoms } from "@/lib/symptoms";
@@ -12,7 +14,7 @@ import { VideoEmbed } from "@/app/components/video-embed";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
 
 // 這幾頁談的是照顧方式或狀態，不標示成疾病。
-const conditionsWithoutDisease = new Set(["bone-age", "puberty-growth-care", "pediatric-tuina", "poor-appetite", "recurrent-colds"]);
+const conditionsWithoutDisease = new Set(["bone-age", "puberty-growth-care", "pediatric-tuina", "poor-appetite", "recurrent-colds", "menopause", "first-period"]);
 
 // 每小時重新產生一次，排程的短片公開後會自動出現。
 export const revalidate = 3600;
@@ -58,6 +60,7 @@ export default function ConditionDetailPage({ params }: Params) {
 
   const signs = conditionSymptoms[page.slug];
   const video = videoFor(page.slug);
+  const talks = talksFor(page.slug);
 
   const path = `/conditions/${page.slug}`;
   const crumbs = [
@@ -114,10 +117,17 @@ export default function ConditionDetailPage({ params }: Params) {
         ) : null}
 
         <article className="mt-12 space-y-10">
-          {content.articleSections.map((section) => (
+          {(content.articleSections as Topic["articleSections"]).map((section) => (
             <section key={section.heading}>
               <h2 className="font-serif text-2xl font-bold md:text-3xl">{section.heading}</h2>
               <p className="mt-3 text-lg leading-9 text-ink/90">{section.body}</p>
+              {section.items ? (
+                <ul className="mt-4 list-disc space-y-3 rounded-lg bg-mist py-5 pl-10 pr-6 text-lg leading-8">
+                  {section.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
             </section>
           ))}
         </article>
@@ -140,6 +150,17 @@ export default function ConditionDetailPage({ params }: Params) {
             <Link href="/first-visit" className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 font-bold">看診前準備</Link>
           </div>
         </section>
+
+        {talks.length > 0 ? (
+          <section className="mt-12" aria-labelledby="talks">
+            <h2 id="talks" className="font-serif text-2xl font-bold">施醫師的相關講座</h2>
+            <div className="mt-4 space-y-4">
+              {talks.map((talk) => (
+                <TalkCard talk={talk} key={talk.url} />
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {articles.length > 0 ? (
           <nav className="mt-12" aria-labelledby="more-reading">

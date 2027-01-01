@@ -12,6 +12,7 @@ import {
 
 import { coreConditionPages, coreTopicContent } from "./content-core-topics";
 import { immuneConditionPages, immuneSkinContent, skinConditionPages } from "./content-immune-skin";
+import { familyConditionPages, familyTopicContent } from "./content-family";
 import { longArticles, type LongArticle } from "./content-long-articles";
 import { kidsConditionPages, kidsTopicContent } from "./content-kids";
 
@@ -37,7 +38,8 @@ export const doctorProfile = {
   credentials: [
     "中國醫藥大學中醫學系暨醫學系雙主修畢業",
     "中國醫藥大學附設醫院中西醫結合科完訓醫師",
-    "中國醫藥大學附設醫院皮膚科、整形外科進修訓練"
+    "中國醫藥大學附設醫院皮膚科、整形外科進修訓練",
+    "WaCare 健康影音課程平台 衛教講師"
   ],
   memberships: [
     "International Society for Ethnopharmacology (ISE)",
@@ -134,11 +136,12 @@ export const conditionPages = [
   ...kidsConditionPages,
   ...immuneConditionPages,
   ...skinAndAirwayPages,
-  ...skinConditionPages
+  ...skinConditionPages,
+  ...familyConditionPages
 ];
 
-// 三大類。featured 顯示在首頁，sections 顯示在疾病衛教頁。
-const conditionCategories = [
+// 前三大類顯示在首頁（featured）；onHome: false 的類別只顯示在疾病衛教頁。
+const conditionCategories: { title: string; id: string; onHome?: boolean; featured: string[]; sections: { title: string; slugs: string[] }[] }[] = [
   {
     title: "兒童成長與健康",
     id: "kids",
@@ -184,6 +187,18 @@ const conditionCategories = [
         title: "臉部、頭髮與其他皮膚病",
         slugs: ["acne", "rosacea", "melasma", "psoriasis", "vitiligo", "hair-loss", "shingles"]
       }
+    ]
+  },
+  {
+    title: "家庭醫學與社區常見疾病",
+    id: "family",
+    onHome: false,
+    featured: [],
+    sections: [
+      { title: "三高與代謝", slugs: ["hypertension", "high-cholesterol", "metabolic-syndrome"] },
+      { title: "感冒、腸胃與痠痛", slugs: ["common-cold", "acid-reflux", "knee-osteoarthritis"] },
+      { title: "睡眠與頭痛", slugs: ["insomnia", "headache"] },
+      { title: "女性健康", slugs: ["menstrual-pain", "menopause", "pcos", "first-period"] }
     ]
   }
 ];
@@ -457,6 +472,11 @@ const skinAndAirwayContent = {
         heading: "疤痕風險高時，不要只等保養品慢慢改善",
         body:
           "凹洞疤痕一旦形成，治療成本與時間都會增加。若痘痘深、痛、反覆結節囊腫、家族疤痕傾向或已出現凹陷，應提早就醫。Isotretinoin 是嚴重或難治型痤瘡的重要選項，但需嚴格評估懷孕風險、肝功能、血脂與副作用監測。"
+      },
+      {
+        heading: "中醫怎麼看青春痘",
+        body:
+          "中醫古籍稱痤瘡為「肺風粉刺」，會依痘痘的樣子和全身狀況分型。痘色紅、分散在額頭和鼻子周圍，偏肺經風熱，以疏風清肺為主。紅腫化膿、口臭便祕、愛吃油炸和甜食，偏胃腸濕熱，以清熱利濕為主。暗紅、硬塊久久不退、容易留疤，偏痰濕瘀滯，以化痰散結、活血為主。月經前加重、長在下巴和下顎，偏衝任失調，以調理衝任、疏肝為主。急性發炎明顯時先用西藥控制，中醫同時調理體質、排便、睡眠和月經，兩邊可以互相配合。中藥治療痤瘡的臨床試驗還需要更多高品質研究，請由醫師評估後使用。"
       }
     ],
     faqs: [
@@ -506,6 +526,14 @@ const skinAndAirwayContent = {
         label:
           "Fitzpatrick's Dermatology 第 9/10 版：尋常性痤瘡章節，毛囊阻塞、發炎與全身性治療架構。",
         url: "https://accessmedicine.mhmedical.com/book.aspx?bookID=2570"
+      },
+      {
+        label: "施敏婕。戰「痘」新對策：科學實證中西聯手治痘。《中國醫訊》第 250 期，2026 年 7 月（本頁部分中醫內容改寫自此文）.",
+        url: "https://edu.lib.cmuh.org.tw/media/5019"
+      },
+      {
+        label: "Cao 等。痤瘡的輔助療法. Cochrane Database Syst Rev 2015.",
+        url: "https://doi.org/10.1002/14651858.CD009436.pub2"
       }
     ]
   },
@@ -844,7 +872,8 @@ export const medicalConditionContent = {
   ...skinAndAirwayContent,
   ...coreTopicContent,
   ...kidsTopicContent,
-  ...immuneSkinContent
+  ...immuneSkinContent,
+  ...familyTopicContent
 };
 
 // youtubeId 填入後，影音頁會自動改為可播放。
@@ -929,6 +958,8 @@ const conditionDates: Record<string, ContentDates> = Object.fromEntries(
 
 // 2026-12-31 各疾病頁都加上了常見表現與俗稱。
 export function getConditionDates(slug: string): ContentDates {
+  if (slug in familyTopicContent) return { created: "2027-01-02" };
+  if (slug === "acne") return { created: "2026-06-27", updated: "2027-01-02" };
   return { created: conditionDates[slug]?.created ?? "2026-12-27", updated: "2026-12-31" };
 }
 

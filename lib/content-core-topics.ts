@@ -46,7 +46,7 @@ export type Topic = {
   subtitle: string;
   evidenceLevel: string;
   keyPoints: string[];
-  articleSections: { heading: string; body: string }[];
+  articleSections: { heading: string; body: string; items?: string[] }[];
   faqs: { question: string; answer: string }[];
   references: Reference[];
 };

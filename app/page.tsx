@@ -50,7 +50,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
         <h2 className="font-serif text-3xl font-bold md:text-4xl">想了解哪一類問題？</h2>
         <div className="mt-8 grid gap-10 md:grid-cols-3">
-          {conditionGroups.map((group) => (
+          {conditionGroups.filter((group) => group.onHome !== false).map((group) => (
             <div className="border-t-4 border-rust pt-4" key={group.title}>
               <h3 className="font-serif text-2xl font-bold text-rust">{group.title}</h3>
               <ul className="mt-3">

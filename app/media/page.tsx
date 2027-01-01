@@ -3,6 +3,8 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { conditionPages, links } from "@/lib/content";
 import { liveVideos, upcomingVideos, videoLd } from "@/lib/videos";
+import { talks } from "@/lib/talks";
+import { TalkCard } from "@/app/components/talk-card";
 import { JsonLd } from "@/app/components/seo";
 import { VideoEmbed } from "@/app/components/video-embed";
 import { PageIntro, SiteLayout } from "@/app/components/site-shell";
@@ -52,6 +54,15 @@ export default function MediaPage() {
             </ul>
           </div>
         ) : null}
+        <section className="mt-16" aria-labelledby="talks">
+          <h2 id="talks" className="font-serif text-3xl font-bold">線上衛教講座</h2>
+          <p className="mt-3 text-lg leading-8 text-ink/80">施敏婕醫師在 WaCare 健康影音課程平台擔任衛教講師。</p>
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            {talks.map((talk) => (
+              <TalkCard talk={talk} key={talk.url} />
+            ))}
+          </div>
+        </section>
         <div className="mt-10 flex flex-wrap gap-3">
           <a href={links.youtube} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center rounded-full bg-pine px-6 font-bold text-white hover:bg-ink">訂閱 YouTube</a>
           <a href={links.instagram} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-ink/25 bg-white px-6 font-bold">追蹤 Instagram</a>
